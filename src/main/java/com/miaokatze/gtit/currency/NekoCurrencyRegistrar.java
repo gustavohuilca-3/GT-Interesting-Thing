@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.currency;
 
+import com.miaokatze.gtit.util.UiLang;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -54,9 +55,9 @@ public class NekoCurrencyRegistrar {
      * 获取猫猫币的显示名称
      */
     public static String getDisplayName(String currencyId) {
-        if (NEKO_ID.equals(currencyId)) return "猫猫币";
-        if (SHIMMERING_NEKO_ID.equals(currencyId)) return "闪烁猫猫币";
-        return "未知货币";
+        if (NEKO_ID.equals(currencyId)) return UiLang.tr("gtit.ui.currency.neko");
+        if (SHIMMERING_NEKO_ID.equals(currencyId)) return UiLang.tr("gtit.ui.currency.shimmering");
+        return UiLang.tr("gtit.ui.currency.unknown");
     }
 
     /**

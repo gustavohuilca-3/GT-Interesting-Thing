@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.client.gui;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 
@@ -176,13 +177,13 @@ public class NekoCoinDisplayV2 extends Flow {
             if (meAmountSupplier != null) {
                 int meAmt = meAmountSupplier.getAsInt();
                 if (meAmt > 0) {
-                    builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + "ME 网络: " + meAmt));
+                    builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.coin_display.me_network", meAmt)));
                 }
             }
             builder.emptyLine();
             // 提示行：灰色斜体（复刻 VM 的 eject_hint 样式）
             builder.addLine(
-                IKey.str("Shift 点击弹出全部 / Ctrl 点击弹出一组")
+                IKey.str(UiLang.tr("gtit.ui.coin_display.shift_click_ejects_all_ctrl"))
                     .style(IKey.GRAY, IKey.ITALIC));
             builder.setAutoUpdate(true);
         });
@@ -204,10 +205,10 @@ public class NekoCoinDisplayV2 extends Flow {
             .tooltipDynamic(builder -> {
                 builder.clearText();
                 NekoVendingTheme.tooltip((com.cleanroommc.modularui.screen.RichTooltip) builder);
-                builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + "从 ME 网络导入" + displayName));
+                builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.coin_display.import_from_the_me_network", displayName)));
                 if (meImportAmountSupplier != null) {
                     int meAmt = meImportAmountSupplier.getAsInt();
-                    builder.addLine(IKey.str(EnumChatFormatting.GRAY + "ME 余额: " + meAmt));
+                    builder.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.coin_display.me_balance", meAmt)));
                 }
                 builder.setAutoUpdate(true);
             });

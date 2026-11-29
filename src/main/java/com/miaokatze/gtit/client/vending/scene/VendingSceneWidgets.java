@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.client.vending.scene;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -51,21 +52,21 @@ public final class VendingSceneWidgets {
                     .heightRelOffset(1, -25));
         io.getSceneMount()
             .child(
-                NekoVendingTheme.button(() -> "复位", scene::reset)
+                NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.reset"), scene::reset)
                     .left(0)
                     .bottom(0)
                     .size(32, 20));
         io.getSceneMount()
             .child(
-                NekoVendingTheme.button(() -> view.paused ? "继续" : "暂停", () -> view.paused = !view.paused)
+                NekoVendingTheme.button(() -> view.paused ? UiLang.tr("gtit.ui.vending_scene_widgets.resume") : UiLang.tr("gtit.ui.vending_scene_widgets.pause"), () -> view.paused = !view.paused)
                     .left(34)
                     .bottom(0)
                     .size(32, 20)
-                    .addTooltipLine("只暂停画面；库存、取回与 ME 传输继续由服务器处理"));
+                    .addTooltipLine(UiLang.tr("gtit.ui.vending_scene_widgets.only_pauses_the_animation_stock")));
         io.getSceneMount()
             .child(
                 NekoVendingTheme
-                    .button(() -> view.reducedMotion ? "静态" : "动态", () -> view.reducedMotion = !view.reducedMotion)
+                    .button(() -> view.reducedMotion ? UiLang.tr("gtit.ui.vending_scene_widgets.static") : UiLang.tr("gtit.ui.vending_scene_widgets.animated"), () -> view.reducedMotion = !view.reducedMotion)
                     .left(68)
                     .bottom(0)
                     .size(32, 20));
@@ -87,13 +88,13 @@ public final class VendingSceneWidgets {
                     .heightRelOffset(1, -91));
         io.getOutputStatsMount()
             .child(
-                NekoVendingTheme.button(() -> "全取", () -> bridge.take(view.selected(), 0, 0))
+                NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.take_all"), () -> bridge.take(view.selected(), 0, 0))
                     .bottom(67)
                     .fullWidth()
                     .height(20));
         io.getOutputStatsMount()
             .child(
-                NekoVendingTheme.button(() -> "半取", () -> bridge.take(view.selected(), 1, 0))
+                NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.take_half"), () -> bridge.take(view.selected(), 1, 0))
                     .bottom(45)
                     .fullWidth()
                     .height(20));
@@ -106,9 +107,9 @@ public final class VendingSceneWidgets {
                     .fullWidth()
                     .height(20)
                     .background(NekoVendingTheme.INPUT)
-                    .addTooltipLine("自定义取回数量"));
+                    .addTooltipLine(UiLang.tr("gtit.ui.vending_scene_widgets.custom_amount_to_take")));
         io.getOutputStatsMount()
-            .child(NekoVendingTheme.button(() -> "取回", () -> {
+            .child(NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.take"), () -> {
                 try {
                     int n = Integer.parseInt(amount[0]);
                     if (n > 0 && n <= 1000000) bridge.take(view.selected(), 2, n);
@@ -136,7 +137,7 @@ public final class VendingSceneWidgets {
             this.view = view;
             this.bridge = bridge;
             background(NekoVendingTheme.PANEL);
-            addTooltipLine("左键选择物品；Shift+左键取回同类全部；右键拖动旋转展示");
+            addTooltipLine(UiLang.tr("gtit.ui.vending_scene_widgets.left_click_selects_shift_left"));
         }
 
         void reset() {
@@ -238,7 +239,7 @@ public final class VendingSceneWidgets {
             if (isHovering()) view.hover(pick(c.getMouseX(), c.getMouseY()));
             if (view.entries()
                 .isEmpty())
-                IKey.str("出货展示 · 等待物品")
+                IKey.str(UiLang.tr("gtit.ui.vending_scene_widgets.output_view_waiting_for_items"))
                     .draw(c, 6, getArea().height - 15, 150, 10, theme.getTheme());
         }
 
@@ -317,7 +318,7 @@ public final class VendingSceneWidgets {
         GroupList(VendingSceneView view) {
             this.view = view;
             background(NekoVendingTheme.PANEL);
-            addTooltipLine("按物品与 NBT 合并；滚轮浏览，点击联动展示中全部同类");
+            addTooltipLine(UiLang.tr("gtit.ui.vending_scene_widgets.merged_by_item_and_nbt"));
         }
 
         @Override

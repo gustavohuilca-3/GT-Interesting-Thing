@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.trade.v2;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -65,7 +66,7 @@ public final class NekoTradeMatcher {
         if (trade.getLegacyCurrencyId() != null && trade.getLegacyCurrencyCost() > 0) {
             ItemStack coin = NekoCurrencyRegistrar
                 .getItemStack(trade.getLegacyCurrencyId(), trade.getLegacyCurrencyCost());
-            if (coin == null) return new Check(null, "交易所需货币未注册");
+            if (coin == null) return new Check(null, UiLang.tr("gtit.ui.trade_matcher.the_trade_currency_is_not"));
             required.add(new NekoBigItemStack(coin));
         }
         java.util.Set<String> currencies = new java.util.LinkedHashSet<>();
@@ -85,7 +86,7 @@ public final class NekoTradeMatcher {
         for (ItemStack stack : input.getMEItems(required, false))
             if (stack != null && stack.stackSize > 0) supplies.add(new Supply(stack, -1, null));
         for (NekoBigItemStack slot : required) if (slot.getOptions()
-            .size() > 16) return new Check(null, "交易的备选材料过多");
+            .size() > 16) return new Check(null, UiLang.tr("gtit.ui.trade_matcher.the_trade_has_too_many"));
         supplies.removeIf(supply -> {
             for (NekoBigItemStack slot : required)
                 for (NekoBigItemStack option : slot.getOptions()) if (option.matches(supply.stack, false)) return false;
@@ -100,31 +101,32 @@ public final class NekoTradeMatcher {
             return true;
         });
         for (NekoBigItemStack slot : required) {
-            if (slot.getStackSize() <= 0) return new Check(null, "交易所需材料数量无效");
+            if (slot.getStackSize() <= 0) return new Check(null, UiLang.tr("gtit.ui.trade_matcher.invalid_material_amount_in_the"));
             if (slot.getAlternatives()
                 .isEmpty()) fixed.add(slot);
             else branching.add(slot);
         }
         // Legacy exact trades have no branching search and retain their unrestricted slot count.
-        if (branching.size() > 16) return new Check(null, "交易的备选材料过多");
+        if (branching.size() > 16) return new Check(null, UiLang.tr("gtit.ui.trade_matcher.the_trade_has_too_many"));
         long[] budget = { 10000, 2000000 };
         Plan plan = branching.isEmpty() ? flow(fixed, matchingSupplies, trade.isRecordNBT())
             : choose(branching, fixed, 0, matchingSupplies, trade.isRecordNBT(), budget);
         if (plan != null) return new Check(plan, null);
-        if (budget[0] < 0 || budget[1] < 0) return new Check(null, "备选材料组合过多，请简化交易配置");
+        if (budget[0] < 0 || budget[1] < 0) return new Check(null, UiLang.tr("gtit.ui.trade.too_many_combinations"));
         Deficit best = new Deficit();
         diagnose(branching, fixed, 0, matchingSupplies, trade.isRecordNBT(), budget, best);
-        if (best.chosen == null) return new Check(null, "无法确认所需材料，请检查交易配置");
-        StringBuilder message = new StringBuilder(branching.isEmpty() ? "缺少：" : "可选方案还缺少：");
+        if (best.chosen == null) return new Check(null, UiLang.tr("gtit.ui.trade.cannot_resolve_materials"));
+        StringBuilder message = new StringBuilder(UiLang.tr(branching.isEmpty() ? "gtit.ui.trade.missing" : "gtit.ui.trade.missing_option"));
+        int headerLength = message.length();
         for (int i = 0; i < best.missing.length; i++) {
             if (best.missing[i] <= 0) continue;
             NekoBigItemStack option = best.chosen.get(i);
-            if (message.charAt(message.length() - 1) != '：') message.append("；");
+            if (message.length() > headerLength) message.append(UiLang.tr("gtit.ui.trade.list_separator"));
             String currency = option.hasOreDict() ? null
                 : NekoCurrencyRegistrar.getNekoCurrencyId(option.getBaseStack());
             message
                 .append(
-                    option.hasOreDict() ? "矿词 [" + option.getOreDict() + "]"
+                    option.hasOreDict() ? UiLang.tr("gtit.ui.trade_item_display.ore_dict", option.getOreDict())
                         : currency != null ? NekoCurrencyRegistrar.getDisplayName(currency)
                             : option.getBaseStack()
                                 .getDisplayName())
@@ -133,13 +135,13 @@ public final class NekoTradeMatcher {
             if (trade.isRecordNBT() && !option.hasOreDict()) {
                 for (Supply supply : supplies) {
                     if (option.matches(supply.stack, false) && !option.matches(supply.stack, true)) {
-                        message.append("（已有同类物品的附加数据 NBT 不符）");
+                        message.append(UiLang.tr("gtit.ui.trade.nbt_mismatch"));
                         break;
                     }
                 }
             }
             if (message.length() > 768) {
-                message.append("；更多需求请查看交易清单");
+                message.append(UiLang.tr("gtit.ui.trade_matcher.see_the_trade_list_for"));
                 break;
             }
         }

@@ -677,7 +677,7 @@ public final class TradePage {
                 t.addLine(name);
                 if (page != null && !page.getSourcePresetId()
                     .isEmpty()) {
-                    t.addLine(UiLang.tr("gtit.ui.nav.source", page.getSourcePresetName()));
+                    t.addLine(UiLang.tr("gtit.ui.nav.source", UiLang.content(page.getSourcePresetName())));
                     t.addLine(UiLang.tr("gtit.ui.nav.page", page.getSource(), page.getId()));
                 }
                 if (gui.isEditModeActive() && page != null && page.canCreateTrade())

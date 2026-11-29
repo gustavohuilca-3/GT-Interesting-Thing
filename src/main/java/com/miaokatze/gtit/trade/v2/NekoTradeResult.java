@@ -44,7 +44,7 @@ public class NekoTradeResult {
 
     private NekoTradeResult(Status status, String message) {
         this.status = status;
-        this.message = message != null && message.length() > 1024 ? message.substring(0, 1000) + "…请查看交易需求清单" : message;
+        this.message = message != null && message.length() > 1024 ? UiLang.tr("gtit.ui.status_codec.see_the_trade_requirements", message.substring(0, 1000)) : message;
     }
 
     /**
@@ -99,29 +99,29 @@ public class NekoTradeResult {
         if (message != null && !message.isEmpty()) return message;
         switch (status) {
             case SUCCESS:
-                return "交易成功";
+                return UiLang.tr("gtit.ui.trade_result.trade_successful");
             case TRADE_GROUP_NOT_FOUND:
-                return "交易组不存在";
+                return UiLang.tr("gtit.ui.trade_result.trade_group_not_found");
             case TRADE_INDEX_OUT_OF_BOUNDS:
-                return "交易索引越界";
+                return UiLang.tr("gtit.ui.trade_result.trade_index_out_of_range");
             case ON_COOLDOWN:
-                return "冷却中，请稍后再试";
+                return UiLang.tr("gtit.ui.trade_result.on_cooldown_try_again_later");
             case ONE_TIME_REDEEMED:
-                return "已兑换（仅限一次）";
+                return UiLang.tr("gtit.ui.trade_executor.already_redeemed_one_time_only");
             case MAX_TRADES_REACHED:
-                return "已达到最大交易次数";
+                return UiLang.tr("gtit.ui.trade_result.trade_limit_reached");
             case CONDITION_NOT_SATISFIED:
-                return "前置条件未满足";
+                return UiLang.tr("gtit.ui.trade_result.requirements_not_met");
             case INSUFFICIENT_CURRENCY:
-                return "猫猫币不足";
+                return UiLang.tr("gtit.ui.trade_result.not_enough_neko_coins");
             case INSUFFICIENT_ITEMS:
-                return "输入物品不足";
+                return UiLang.tr("gtit.ui.trade_result.not_enough_input_items");
             case OUTPUT_FULL:
-                return "输出总线已满";
+                return UiLang.tr("gtit.ui.trade_result.output_bus_is_full");
             case NOT_FORMED:
-                return "机器未成型";
+                return UiLang.tr("gtit.ui.trade_result.machine_not_formed");
             default:
-                return "交易失败";
+                return UiLang.tr("gtit.ui.trade_result.trade_failed");
         }
     }
 }

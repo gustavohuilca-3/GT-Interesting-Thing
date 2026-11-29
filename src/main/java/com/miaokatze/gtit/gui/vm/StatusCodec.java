@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.gui.vm;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -56,7 +57,7 @@ public final class StatusCodec {
 
         public TradeStatus {
             if (failure.length() > MAX_FAILURE_LENGTH) {
-                failure = failure.substring(0, MAX_FAILURE_LENGTH - 16) + "…请查看交易需求清单";
+                failure = UiLang.tr("gtit.ui.status_codec.see_the_trade_requirements", failure.substring(0, MAX_FAILURE_LENGTH - 16));
             }
         }
     }
@@ -377,19 +378,19 @@ public final class StatusCodec {
      */
     public static String getCategoryName(NekoTradeCategory category) {
         if (category == null) {
-            return "未知";
+            return UiLang.tr("gtit.ui.status.unknown");
         }
         if (category.isFavourites()) {
-            return "收藏";
+            return UiLang.tr("gtit.ui.status.favourites");
         }
         if (category.isUnknown()) {
-            return "未知";
+            return UiLang.tr("gtit.ui.status.unknown");
         }
 
         // 动态标签页：使用 NekoPageRegistry 中的配置名称
         String pageName = NekoPageRegistry.getPageName(category.getTabId());
         if (pageName != null && !pageName.isEmpty() && !"未知".equals(pageName)) {
-            return pageName;
+            return UiLang.content(pageName);
         }
         return category.getKey();
     }

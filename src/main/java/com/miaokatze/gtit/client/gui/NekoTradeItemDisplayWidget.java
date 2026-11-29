@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.client.gui;
 
+import com.miaokatze.gtit.util.UiLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 
@@ -421,7 +422,7 @@ public class NekoTradeItemDisplayWidget extends ItemDisplayWidget implements Int
             // Keep wallet payment icons above the veil so neither ordinary nor shiny cost becomes invisible.
             NekoGuiTextures.OVERLAY_COOLDOWN.draw(context, 2, rowY - 1, width - 4, 23, theme.getTheme());
             drawRequirements(6, rowY, geometry.inputWidth, context);
-            String headline = display.isOneTimeRedeemed() ? "已售罄"
+            String headline = display.isOneTimeRedeemed() ? UiLang.tr("gtit.ui.trade_item_display_widget.sold_out")
                 : display.isBqLocked() ? "LOCKED" : formatCooldown(display.getCooldownRemaining());
             int headlineWidth = Math.max(1, width - geometry.outputX - 4);
             float headlineScale = Math.min(
@@ -444,12 +445,12 @@ public class NekoTradeItemDisplayWidget extends ItemDisplayWidget implements Int
 
     public static String nativeStatus(NekoTradeItemDisplay display) {
         if (display == null) return "";
-        return display.isOneTimeRedeemed() ? "已售罄"
+        return display.isOneTimeRedeemed() ? UiLang.tr("gtit.ui.trade_item_display_widget.sold_out")
             : display.isBqLocked() ? "LOCKED"
                 : display.getCooldownRemaining() > 0 ? formatCooldown(display.getCooldownRemaining())
-                    : display.isTradeable() ? "可交易"
+                    : display.isTradeable() ? UiLang.tr("gtit.ui.trade_item_display_widget.available")
                         : display.getTradeFailure()
-                            .isEmpty() ? "条件未满足" : display.getTradeFailure();
+                            .isEmpty() ? UiLang.tr("gtit.ui.trade_item_display_widget.conditions_not_met") : display.getTradeFailure();
     }
 
     /** Display abbreviation only; complete exact long quantities remain in the detail and tooltip. */
@@ -495,7 +496,7 @@ public class NekoTradeItemDisplayWidget extends ItemDisplayWidget implements Int
                 context);
         }
         drawOverflow(strip, x, y);
-        if (total == 0) GuiDraw.drawText(fit("无需求", available, .7f), x, y + 5, .7f, NekoVendingTheme.MUTED, false);
+        if (total == 0) GuiDraw.drawText(fit(UiLang.tr("gtit.ui.trade_item_display_widget.no_cost"), available, .7f), x, y + 5, .7f, NekoVendingTheme.MUTED, false);
     }
 
     private void drawToken(ItemStack stack, long amount, int x, int y, ModularGuiContext context) {

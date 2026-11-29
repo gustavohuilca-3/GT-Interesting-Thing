@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.client.nei;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -143,7 +144,7 @@ public final class NekoTradeRecipeHandler extends TemplateRecipeHandler {
         if (recipeIndex >= arecipes.size()) return;
         CachedGroup recipe = (CachedGroup) arecipes.get(recipeIndex);
         NekoTradeGroup group = recipe.group;
-        line(text("group", NekoPageRegistry.getPageName(group.getTabId()), group.getOrderId()), 0);
+        line(text("group", UiLang.content(NekoPageRegistry.getPageName(group.getTabId())), group.getOrderId()), 0);
         line(
             text(
                 "interval",
@@ -227,7 +228,7 @@ public final class NekoTradeRecipeHandler extends TemplateRecipeHandler {
             if (PREVIOUS.contains(position) || NEXT.contains(position)) tooltip.add(text("paging_hint"));
             if (new Rectangle(0, 0, 166, 10).contains(position)) {
                 tooltip.add(
-                    text("group", NekoPageRegistry.getPageName(recipe.group.getTabId()), recipe.group.getOrderId()));
+                    text("group", UiLang.content(NekoPageRegistry.getPageName(recipe.group.getTabId())), recipe.group.getOrderId()));
                 tooltip.add(
                     recipe.group.getId()
                         .toString());

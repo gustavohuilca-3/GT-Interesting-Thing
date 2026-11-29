@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.client.gui;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.function.IntConsumer;
 
 import net.minecraft.util.EnumChatFormatting;
@@ -75,7 +76,7 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
     /** 提示文案（按模式取文案） */
     private TextWidget<?> buildMessage() {
         return new TextWidget<>(
-            IKey.dynamic(() -> EnumChatFormatting.WHITE + (this.forceMode ? "默认贸易组已更新。" : "检测到默认贸易组更新，是否同步？"))).top(12)
+            IKey.dynamic(() -> EnumChatFormatting.WHITE + (this.forceMode ? UiLang.tr("gtit.ui.default_trade_sync_dialog.the_default_trade_group_was") : UiLang.tr("gtit.ui.default_trade_sync_dialog.default_trade_group_updated_sync")))).top(12)
                 .widthRel(0.9f)
                 .height(24)
                 .horizontalCenter();
@@ -96,7 +97,7 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
             return row.child(
                 new ButtonWidget<>().size(60, 16)
                     .left(65)
-                    .overlay(IKey.str("知道了"))
+                    .overlay(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.got_it")))
                     .onMouseTapped(mouse -> {
                         this.closeWith(RESULT_ACK);
                         return true;
@@ -105,7 +106,7 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
         return row.child(
             new ButtonWidget<>().size(36, 16)
                 .left(7)
-                .overlay(IKey.str("是"))
+                .overlay(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.yes")))
                 .onMouseTapped(mouse -> {
                     this.closeWith(RESULT_RESTORE);
                     return true;
@@ -113,7 +114,7 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
             .child(
                 new ButtonWidget<>().size(36, 16)
                     .left(47)
-                    .overlay(IKey.str("否"))
+                    .overlay(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.no")))
                     .onMouseTapped(mouse -> {
                         this.closeWith(RESULT_DISMISS);
                         return true;
@@ -121,8 +122,8 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
             .child(
                 new ButtonWidget<>().size(96, 16)
                     .left(87)
-                    .overlay(IKey.str("否且不再通知"))
-                    .tooltipBuilder(t -> t.addLine(IKey.str("保持现状，且后续默认贸易组例行更新不再询问（更新标签强制覆盖不受影响）")))
+                    .overlay(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.no_don_t_ask_again")))
+                    .tooltipBuilder(t -> t.addLine(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.keep_as_is_and_skip"))))
                     .onMouseTapped(mouse -> {
                         this.closeWith(RESULT_NEVER);
                         return true;

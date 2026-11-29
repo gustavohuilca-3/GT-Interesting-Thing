@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.trade.v2;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -255,7 +256,7 @@ public class NekoTradeExecutor {
         int maxTradesInCooldown = getMaxTradesInCooldown(playerId);
         if (!history.canTrade(group.getCooldown(), maxTradesInCooldown, group.getMaxTrades())) {
             if (group.getCooldown() == -1 && history.getTradeCount() > 0) {
-                return NekoTradeResult.fail(NekoTradeResult.Status.ONE_TIME_REDEEMED, "已兑换（仅限一次）");
+                return NekoTradeResult.fail(NekoTradeResult.Status.ONE_TIME_REDEEMED, UiLang.tr("gtit.ui.trade_executor.already_redeemed_one_time_only"));
             }
             // 区分是已达最大次数还是冷却中
             if (group.getMaxTrades() != -1 && history.getTradeCount() >= group.getMaxTrades()) {
@@ -351,7 +352,7 @@ public class NekoTradeExecutor {
             NekoTradeMatcher.Plan plan = matching.plan;
             if (plan == null) return NekoTradeResult.fail(NekoTradeResult.Status.INSUFFICIENT_ITEMS, matching.failure);
             if (!meCompensationFits(plan))
-                return NekoTradeResult.fail(NekoTradeResult.Status.INSUFFICIENT_ITEMS, "本次所需 ME 物品过多，无法安全提取");
+                return NekoTradeResult.fail(NekoTradeResult.Status.INSUFFICIENT_ITEMS, UiLang.tr("gtit.ui.trade_executor.too_many_me_items_needed"));
             Map<String, Integer> walletDeducted = new LinkedHashMap<>();
             List<ItemStack> meExtracted = new ArrayList<>();
             ItemStack[] originalInputs = inputSlots.getCopyOfInputs();
@@ -390,7 +391,7 @@ public class NekoTradeExecutor {
                         : supply.stack.getDisplayName();
                     return NekoTradeResult.fail(
                         NekoTradeResult.Status.INSUFFICIENT_ITEMS,
-                        "未能取得：" + name + " × " + count + "，库存已变化或无法提取，请重试");
+                        UiLang.tr("gtit.ui.trade.could_not_obtain", name, count));
                 }
             }
             inputSlots.setInputs(inputs);
