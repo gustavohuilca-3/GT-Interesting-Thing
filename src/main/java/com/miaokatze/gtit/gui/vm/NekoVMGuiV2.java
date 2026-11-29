@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.gui.vm;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -82,6 +81,7 @@ import com.miaokatze.gtit.trade.v2.NekoFavouritesTracker;
 import com.miaokatze.gtit.trade.v2.NekoTradeCategory;
 import com.miaokatze.gtit.trade.v2.NekoTradeDefinition;
 import com.miaokatze.gtit.trade.v2.NekoTradeResult;
+import com.miaokatze.gtit.util.UiLang;
 
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 
@@ -1744,7 +1744,8 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
         return new ParentWidget<>().background(NekoVendingTheme.PANEL)
             .child(
                 IKey.dynamic(
-                    () -> tradeResultMessage.isEmpty() ? UiLang.tr("gtit.ui.main.shift_click_trade_ctrl_favorite") : tradeResultMessage)
+                    () -> tradeResultMessage.isEmpty() ? UiLang.tr("gtit.ui.main.shift_click_trade_ctrl_favorite")
+                        : tradeResultMessage)
                     .color(NekoVendingTheme.INK)
                     .asWidget()
                     .pos(8, 3)
@@ -1760,7 +1761,8 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 super.draw(context, theme);
                 int available = getArea().width - 12;
                 detailLine(
-                    selectedTrade == null ? UiLang.tr("gtit.ui.main.current_trade") : selectedTrade.getDisplayItemName(),
+                    selectedTrade == null ? UiLang.tr("gtit.ui.main.current_trade")
+                        : selectedTrade.getDisplayItemName(),
                     6,
                     available,
                     .9f,
@@ -1785,13 +1787,17 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 for (com.miaokatze.gtit.trade.v2.NekoBigItemStack item : selectedTrade.getOutputs())
                     outputs.add(detailChoice(item));
                 detailLine(
-                    UiLang.tr("gtit.ui.main.needs", (needs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", needs))),
+                    UiLang.tr(
+                        "gtit.ui.main.needs",
+                        (needs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", needs))),
                     36,
                     available,
                     .8f,
                     NekoVendingTheme.INK);
                 detailLine(
-                    UiLang.tr("gtit.ui.main.gives", (outputs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", outputs))),
+                    UiLang.tr(
+                        "gtit.ui.main.gives",
+                        (outputs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", outputs))),
                     50,
                     available,
                     .8f,
@@ -1822,16 +1828,20 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 .height(12)
                 .scale(.8f)
                 .setEnabledIf(w -> layout.detailActions.height > 20));
-        actions.child(NekoVendingTheme.button(() -> isEditModeActive() ? UiLang.tr("gtit.ui.main.edit_selected") : UiLang.tr("gtit.ui.main.trade_once"), () -> {
-            if (selectedTrade == null) return;
-            if (isEditModeActive()) onEditRequested(selectedTrade);
-            else onTradeRequested(selectedTrade);
-        },
-            () -> selectedTrade != null && selectedTrade.isTradeable(),
-            () -> selectedTrade != null && (isEditModeActive() || selectedTrade.isTradeable()))
-            .horizontalCenter()
-            .bottom(0)
-            .size(96, 20));
+        actions.child(
+            NekoVendingTheme.button(
+                () -> isEditModeActive() ? UiLang.tr("gtit.ui.main.edit_selected")
+                    : UiLang.tr("gtit.ui.main.trade_once"),
+                () -> {
+                    if (selectedTrade == null) return;
+                    if (isEditModeActive()) onEditRequested(selectedTrade);
+                    else onTradeRequested(selectedTrade);
+                },
+                () -> selectedTrade != null && selectedTrade.isTradeable(),
+                () -> selectedTrade != null && (isEditModeActive() || selectedTrade.isTradeable()))
+                .horizontalCenter()
+                .bottom(0)
+                .size(96, 20));
         return actions;
     }
 

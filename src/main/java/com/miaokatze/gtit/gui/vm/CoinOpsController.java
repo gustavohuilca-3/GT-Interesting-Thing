@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.gui.vm;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +28,7 @@ import com.miaokatze.gtit.common.machine.v2.NekoOutputCapacity;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.NekoWallet;
 import com.miaokatze.gtit.trade.NekoWalletManager;
+import com.miaokatze.gtit.util.UiLang;
 
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 
@@ -498,7 +498,8 @@ public final class CoinOpsController {
             if (coinSync != null) coinSync.setValue(balance);
         }
         if (withdrawn == 0) tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.no_neko_coins_ejected_check"));
-        else if (hasRemainder) tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.ejected_neko_coins_the_rest", withdrawn));
+        else if (hasRemainder)
+            tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.ejected_neko_coins_the_rest", withdrawn));
     }
 
     /**
@@ -669,7 +670,8 @@ public final class CoinOpsController {
             // 查询 ME 余额
             int meAmount = multiblock.getUplinkCurrencyAmount(currencyId);
             if (meAmount <= 0) {
-                tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.no_in_the_me_network", NekoCurrencyRegistrar.getDisplayName(currencyId)));
+                tradeResultNotifier.accept(
+                    UiLang.tr("gtit.ui.coin.no_in_the_me_network", NekoCurrencyRegistrar.getDisplayName(currencyId)));
                 return;
             }
             NekoWallet wallet = NekoWalletManager.INSTANCE.getWallet(playerId);
@@ -710,7 +712,10 @@ public final class CoinOpsController {
                 if (meSync != null) meSync.notifyUpdate();
                 markTradeableStatusDirtyAndNotify.run();
                 tradeResultNotifier.accept(
-                    UiLang.tr("gtit.ui.coin.imported_from_me_the_rest", extracted, NekoCurrencyRegistrar.getDisplayName(currencyId)));
+                    UiLang.tr(
+                        "gtit.ui.coin.imported_from_me_the_rest",
+                        extracted,
+                        NekoCurrencyRegistrar.getDisplayName(currencyId)));
             } else {
                 tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.me_extraction_failed"));
             }

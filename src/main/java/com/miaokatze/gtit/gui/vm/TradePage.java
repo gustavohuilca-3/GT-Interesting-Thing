@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.gui.vm;
 
-import com.miaokatze.gtit.util.UiLang;
 import static com.miaokatze.gtit.gui.vm.NekoVMGuiV2.MAX_TRADES;
 
 import java.io.IOException;
@@ -65,6 +64,7 @@ import com.miaokatze.gtit.trade.NekoPageSource;
 import com.miaokatze.gtit.trade.v2.NekoTradeCategory;
 import com.miaokatze.gtit.trade.v2.NekoTradeDatabase;
 import com.miaokatze.gtit.trade.v2.NekoTradeGroup;
+import com.miaokatze.gtit.util.UiLang;
 
 import cpw.mods.fml.common.Loader;
 
@@ -536,7 +536,8 @@ public final class TradePage {
     public IWidget createMainTabColumn() {
         Flow rail = Flow.row()
             .childPadding(4);
-        String[] names = { UiLang.tr("gtit.ui.nav.trade"), UiLang.tr("gtit.ui.nav.sign_in"), UiLang.tr("gtit.ui.nav.lottery"), UiLang.tr("gtit.ui.nav.mail") };
+        String[] names = { UiLang.tr("gtit.ui.nav.trade"), UiLang.tr("gtit.ui.nav.sign_in"),
+            UiLang.tr("gtit.ui.nav.lottery"), UiLang.tr("gtit.ui.nav.mail") };
         com.cleanroommc.modularui.drawable.UITexture[] icons = { NekoGuiTextures.MAIN_TAB_TRADE,
             NekoGuiTextures.MAIN_TAB_SIGNIN, NekoGuiTextures.MAIN_TAB_LOTTERY, NekoGuiTextures.MAIN_TAB_MAIL };
         for (int i = 0; i < names.length; i++) {
@@ -588,7 +589,8 @@ public final class TradePage {
     public IWidget createTabColumn() {
         ParentWidget<?> root = new ParentWidget<>().background(NekoVendingTheme.PANEL);
         int[] scopes = { SCOPE_DEFAULT, SCOPE_PRESET, SCOPE_CUSTOM };
-        String[] names = { UiLang.tr("gtit.ui.nav.default"), UiLang.tr("gtit.ui.nav.preset"), UiLang.tr("gtit.ui.nav.custom") };
+        String[] names = { UiLang.tr("gtit.ui.nav.default"), UiLang.tr("gtit.ui.nav.preset"),
+            UiLang.tr("gtit.ui.nav.custom") };
         for (int i = 0; i < scopes.length; i++) {
             final int scope = scopes[i];
             final String name = names[i];
@@ -678,7 +680,8 @@ public final class TradePage {
                     t.addLine(UiLang.tr("gtit.ui.nav.source", page.getSourcePresetName()));
                     t.addLine(UiLang.tr("gtit.ui.nav.page", page.getSource(), page.getId()));
                 }
-                if (gui.isEditModeActive() && page != null && page.canCreateTrade()) t.addLine(UiLang.tr("gtit.ui.nav.shift_click_to_edit_the"));
+                if (gui.isEditModeActive() && page != null && page.canCreateTrade())
+                    t.addLine(UiLang.tr("gtit.ui.nav.shift_click_to_edit_the"));
             })
                 .tooltipAutoUpdate(true);
             column.child(tabButton);
@@ -760,10 +763,13 @@ public final class TradePage {
             })
             .tooltipBuilder(t -> {
                 NekoVendingTheme.tooltip(t);
-                t.addLine(IKey.str(step < 0 ? UiLang.tr("gtit.ui.nav.previous_page") : UiLang.tr("gtit.ui.nav.next_page")));
+                t.addLine(
+                    IKey.str(step < 0 ? UiLang.tr("gtit.ui.nav.previous_page") : UiLang.tr("gtit.ui.nav.next_page")));
                 t.addLine(IKey.dynamic(() -> {
-                    if (step < 0 && tabPage <= 0) return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.already_on_the_first_page");
-                    if (step > 0 && tabPage >= maxTabPage) return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.already_on_the_last_page");
+                    if (step < 0 && tabPage <= 0)
+                        return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.already_on_the_first_page");
+                    if (step > 0 && tabPage >= maxTabPage)
+                        return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.already_on_the_last_page");
                     return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.page_2", (tabPage + 1), (maxTabPage + 1));
                 }));
             });
@@ -885,7 +891,9 @@ public final class TradePage {
                     if (pool != null) {
                         t.addLine(IKey.str(pool.name));
                         if (gui.isEditModeActive()) {
-                            t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.nav.shift_click_to_edit_the_2")));
+                            t.addLine(
+                                IKey.str(
+                                    EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.nav.shift_click_to_edit_the_2")));
                         }
                     }
                 });
@@ -920,15 +928,19 @@ public final class TradePage {
             if (mainTab == MAIN_TAB_SIGNIN) {
                 // 签到「活跃」4 页（与 G2③ 页面顺序一致）：每月签到/连续签到/每日在线/纪念日
                 controller = signInPageController;
-                subTabs = new Object[][] { { 0, NekoGuiTextures.SIGNIN_CELL_SIGNED, UiLang.tr("gtit.ui.nav.monthly_sign_in") },
-                    { 1, NekoGuiTextures.SIGNIN_CHEST_30, UiLang.tr("gtit.ui.nav.streak") }, { 2, NekoGuiTextures.SIGNIN_CELL_REWARD, UiLang.tr("gtit.ui.nav.daily_online") },
+                subTabs = new Object[][] {
+                    { 0, NekoGuiTextures.SIGNIN_CELL_SIGNED, UiLang.tr("gtit.ui.nav.monthly_sign_in") },
+                    { 1, NekoGuiTextures.SIGNIN_CHEST_30, UiLang.tr("gtit.ui.nav.streak") },
+                    { 2, NekoGuiTextures.SIGNIN_CELL_REWARD, UiLang.tr("gtit.ui.nav.daily_online") },
                     { 3, NekoGuiTextures.FAVOURITE_SPRITE, UiLang.tr("gtit.ui.nav.anniversaries") }, };
             } else {
                 // 邮件 5 页（与 G2② 页面顺序一致）：全部/系统/玩家/管理员 + 写邮件入口
                 controller = mailPageController;
                 subTabs = new Object[][] { { 0, NekoGuiTextures.MAIL_ICON_READ, UiLang.tr("gtit.ui.nav.all") },
-                    { 1, NekoGuiTextures.MAIL_ICON_UNREAD, UiLang.tr("gtit.ui.nav.system") }, { 2, NekoGuiTextures.WALLET_PERSONAL, UiLang.tr("gtit.ui.nav.players") },
-                    { 3, NekoGuiTextures.MAIN_TAB_EDIT, UiLang.tr("gtit.ui.nav.admin") }, { 4, NekoGuiTextures.MAIL_WRITE, UiLang.tr("gtit.ui.nav.compose") }, };
+                    { 1, NekoGuiTextures.MAIL_ICON_UNREAD, UiLang.tr("gtit.ui.nav.system") },
+                    { 2, NekoGuiTextures.WALLET_PERSONAL, UiLang.tr("gtit.ui.nav.players") },
+                    { 3, NekoGuiTextures.MAIN_TAB_EDIT, UiLang.tr("gtit.ui.nav.admin") },
+                    { 4, NekoGuiTextures.MAIL_WRITE, UiLang.tr("gtit.ui.nav.compose") }, };
             }
             for (Object[] tabDef : subTabs) {
                 final int index = (Integer) tabDef[0];
@@ -953,13 +965,17 @@ public final class TradePage {
             // 外部模式：永不选中（入口按钮不切换 sub-page，点击直接弹出祝福预设编辑面板）
             if (mainTab == MAIN_TAB_MAIL) {
                 NekoSubTabButton blessingButton = new NekoSubTabButton(5, controller, NekoGuiTextures.MAIL_PAPER);
-                styleNativeSubTab(blessingButton, NekoGuiTextures.MAIL_PAPER, () -> UiLang.tr("gtit.ui.nav.greeting_presets"));
+                styleNativeSubTab(
+                    blessingButton,
+                    NekoGuiTextures.MAIL_PAPER,
+                    () -> UiLang.tr("gtit.ui.nav.greeting_presets"));
                 blessingButton.externalMode(() -> false);
                 blessingButton.onSelected(() -> gui.blessingEditor.beginEdit("birthday"));
                 blessingButton.tooltipBuilder(t -> {
                     NekoVendingTheme.tooltip(t);
                     t.addLine(IKey.str(UiLang.tr("gtit.ui.nav.greeting_presets")));
-                    t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.view_edit_automatic_greeting_mail")));
+                    t.addLine(
+                        IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.view_edit_automatic_greeting_mail")));
                 });
                 blessingButton.tooltipAutoUpdate(true);
                 blessingButton.setEnabledIf(w -> gui.isEditModeActive());
@@ -1067,8 +1083,10 @@ public final class TradePage {
                 NekoVendingTheme.tooltip(t);
                 t.addLine(
                     IKey.str(
-                        UiLang.tr("gtit.ui.nav.current", gui.getDisplayType()
-                            .getLocalizedName())));
+                        UiLang.tr(
+                            "gtit.ui.nav.current",
+                            gui.getDisplayType()
+                                .getLocalizedName())));
                 t.addLine(IKey.str(UiLang.tr("gtit.ui.nav.click_to_change_display_mode")));
             });
         displayModeButton.tooltipAutoUpdate(true);
@@ -1087,7 +1105,10 @@ public final class TradePage {
             })
             .tooltipBuilder(t -> {
                 NekoVendingTheme.tooltip(t);
-                t.addLine(IKey.str(gui.showCoins ? UiLang.tr("gtit.ui.nav.hide_neko_coins") : UiLang.tr("gtit.ui.nav.show_neko_coins")));
+                t.addLine(
+                    IKey.str(
+                        gui.showCoins ? UiLang.tr("gtit.ui.nav.hide_neko_coins")
+                            : UiLang.tr("gtit.ui.nav.show_neko_coins")));
             });
         showCoinsButton.tooltipAutoUpdate(true);
 
@@ -1108,8 +1129,10 @@ public final class TradePage {
                 NekoVendingTheme.tooltip(t);
                 t.addLine(
                     IKey.str(
-                        UiLang.tr("gtit.ui.nav.current", gui.getSortMode()
-                            .getLocalizedName())));
+                        UiLang.tr(
+                            "gtit.ui.nav.current",
+                            gui.getSortMode()
+                                .getLocalizedName())));
                 t.addLine(IKey.str(UiLang.tr("gtit.ui.nav.click_to_change_sort_order")));
             });
         sortModeButton.tooltipAutoUpdate(true);
@@ -1246,7 +1269,8 @@ public final class TradePage {
                                 true))
                         .overlay(IKey.dynamic(() -> {
                             boolean mode = gui.meOutputModeSync != null && gui.meOutputModeSync.getValue();
-                            return mode ? UiLang.tr("gtit.ui.nav.auto_to_me_on") : UiLang.tr("gtit.ui.nav.auto_to_me_off");
+                            return mode ? UiLang.tr("gtit.ui.nav.auto_to_me_on")
+                                : UiLang.tr("gtit.ui.nav.auto_to_me_off");
                         })
                             .color(
                                 () -> gui.meOutputModeSync != null && gui.meOutputModeSync.getValue()
@@ -1256,7 +1280,10 @@ public final class TradePage {
                             NekoVendingTheme.tooltip(t);
                             t.addLine(IKey.str(UiLang.tr("gtit.ui.nav.switch_output_local_slots_me")));
                             if (gui.hasUplinkSync != null && gui.hasUplinkSync.getValue()) {
-                                t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.nav.click_to_open_a_confirmation")));
+                                t.addLine(
+                                    IKey.str(
+                                        EnumChatFormatting.GRAY
+                                            + UiLang.tr("gtit.ui.nav.click_to_open_a_confirmation")));
                             }
                         })
                         .tooltipAutoUpdate(true)

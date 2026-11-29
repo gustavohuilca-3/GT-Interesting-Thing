@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.lottery;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 import java.util.Locale;
 
@@ -29,6 +28,7 @@ import com.miaokatze.gtit.client.gui.NekoSingleLineTextWidget;
 import com.miaokatze.gtit.client.gui.NekoVendingTheme;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.NekoClientBalances;
+import com.miaokatze.gtit.util.UiLang;
 
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 
@@ -350,7 +350,9 @@ public class LotteryGui {
             slotTooltip(t, index);
             LotteryEntry entry = entryAt(index);
             if (entry != null && editCallback != null && editCallback.isEditMode()) {
-                t.addLine(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.edit_mode_click_to_edit", entry.getId())));
+                t.addLine(
+                    IKey.str(
+                        EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.edit_mode_click_to_edit", entry.getId())));
             }
         })
             .tooltipAutoUpdate(true);
@@ -497,9 +499,15 @@ public class LotteryGui {
         String name = stack != null ? stack.getDisplayName() : entry.getId();
         LotteryRarity rarity = entry.getRarity();
         t.addLine(IKey.str(rarity.getColor() + name));
-        t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
+        t.addLine(
+            IKey.str(
+                EnumChatFormatting.GRAY
+                    + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
         if (entry.getMinAmount() != entry.getMaxAmount()) {
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.amount", entry.getMinAmount(), entry.getMaxAmount())));
+            t.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.lottery.amount", entry.getMinAmount(), entry.getMaxAmount())));
         } else {
             t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.amount_2", entry.getMinAmount())));
         }
@@ -789,7 +797,10 @@ public class LotteryGui {
         LotteryRarity rarity = result.rarity();
         t.addLine(
             IKey.str(rarity.getColor() + resultEntryName(result) + EnumChatFormatting.RESET + " ×" + result.amount));
-        t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
+        t.addLine(
+            IKey.str(
+                EnumChatFormatting.GRAY
+                    + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
         if (result.isPity) {
             t.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.lottery.pity_drop")));
         }
@@ -843,7 +854,13 @@ public class LotteryGui {
             }
             if (!hasPityPrize) return UiLang.tr("gtit.ui.lottery.no_pity_prize_set");
             // 主体不带格式码（走 widget color 深灰），仅保底计数内嵌稀有度色，§r 恢复主体色
-            return UiLang.tr("gtit.ui.lottery.pity_in_sure", guaranteed.getColor(), pity, pool.hardPityThreshold, EnumChatFormatting.RESET, guaranteed.getDisplayName());
+            return UiLang.tr(
+                "gtit.ui.lottery.pity_in_sure",
+                guaranteed.getColor(),
+                pity,
+                pool.hardPityThreshold,
+                EnumChatFormatting.RESET,
+                guaranteed.getDisplayName());
         })).pos(0, 0)
             .widthRel(1f)
             .height(8)
@@ -890,7 +907,13 @@ public class LotteryGui {
         int startX = 0;
 
         row.child(createDrawButton(machine, startX, 1, UiLang.tr("gtit.ui.lottery.draw_x1"), editCallback));
-        row.child(createDrawButton(machine, startX + DRAW_BTN_W + DRAW_BTN_GAP, 10, UiLang.tr("gtit.ui.lottery.draw_x10"), editCallback));
+        row.child(
+            createDrawButton(
+                machine,
+                startX + DRAW_BTN_W + DRAW_BTN_GAP,
+                10,
+                UiLang.tr("gtit.ui.lottery.draw_x10"),
+                editCallback));
         return row;
     }
 
@@ -909,7 +932,8 @@ public class LotteryGui {
                 NekoVendingTheme.tooltip(t);
                 // 编辑模式：仅提示，不展示价格/余额
                 if (editCallback != null && editCallback.isEditMode()) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.edit_mode_drawing_disabled")));
+                    t.addLine(
+                        IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.edit_mode_drawing_disabled")));
                     t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.click_a_wheel_slot_to")));
                     return;
                 }
@@ -933,26 +957,35 @@ public class LotteryGui {
                     if (cid != null) {
                         int balance = NekoClientBalances.getBalance(cid);
                         EnumChatFormatting color = balance < total ? EnumChatFormatting.RED : EnumChatFormatting.GRAY;
-                        t.addLine(IKey.str(UiLang.tr("gtit.ui.lottery.wallet", color, total, currencyName(cid), balance)));
+                        t.addLine(
+                            IKey.str(UiLang.tr("gtit.ui.lottery.wallet", color, total, currencyName(cid), balance)));
                     } else {
                         t.addLine(
                             IKey.str(
-                                EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.from_input_slots", total, cost.getBaseStack()
-                                        .getDisplayName(), EnumChatFormatting.GRAY)));
+                                EnumChatFormatting.GRAY + UiLang.tr(
+                                    "gtit.ui.lottery.from_input_slots",
+                                    total,
+                                    cost.getBaseStack()
+                                        .getDisplayName(),
+                                    EnumChatFormatting.GRAY)));
                     }
                 }
                 if (!anyCost) {
                     t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.lottery.free_2")));
                 }
                 if (!currencyAffordable(pool, count)) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.not_enough_balance_in_the")));
+                    t.addLine(
+                        IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.not_enough_balance_in_the")));
                 } else {
-                    t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.lottery.click_to_draw_prizes_go")));
+                    t.addLine(
+                        IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.lottery.click_to_draw_prizes_go")));
                 }
                 if (pool.pityEnabled && pool.hardPityThreshold > 0) {
                     int pity = LotteryClientData.getPityCounter(pool.id);
                     t.addLine(
-                        IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.lottery.pity_progress", pity, pool.hardPityThreshold)));
+                        IKey.str(
+                            EnumChatFormatting.LIGHT_PURPLE
+                                + UiLang.tr("gtit.ui.lottery.pity_progress", pity, pool.hardPityThreshold)));
                 }
             })
             .tooltipAutoUpdate(true)
@@ -1018,7 +1051,8 @@ public class LotteryGui {
     private static String drawButtonText(String label, int count) {
         LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
         if (pool == null) return EnumChatFormatting.DARK_GRAY + label;
-        if (!hasDrawablePrize(pool)) return EnumChatFormatting.DARK_GRAY + UiLang.tr("gtit.ui.lottery.no_prize_configured");
+        if (!hasDrawablePrize(pool))
+            return EnumChatFormatting.DARK_GRAY + UiLang.tr("gtit.ui.lottery.no_prize_configured");
         String color = currencyAffordable(pool, count) ? "" : EnumChatFormatting.RED.toString();
         return color + truncateToWidth(label + " " + costSummary(pool, count), DRAW_BTN_TEXT_BUDGET);
     }

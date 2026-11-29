@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.mail;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -29,6 +28,7 @@ import com.cleanroommc.modularui.widgets.textfield.TextFieldWidget;
 import com.miaokatze.gtit.client.gui.NekoComposeTextEditor;
 import com.miaokatze.gtit.client.gui.NekoGuiTextures;
 import com.miaokatze.gtit.client.gui.NekoVendingTheme;
+import com.miaokatze.gtit.util.UiLang;
 
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 
@@ -280,7 +280,8 @@ public class MailGui {
 
         // 空列表提示（仅过滤后无邮件时显示）
         list.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.no_mail_in_this_category"))).pos(0, 30)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.no_mail_in_this_category")))
+                .pos(0, 30)
                 .size(PAGE_WIDTH, 12)
                 .textAlign(Alignment.Center)
                 .shadow(false)
@@ -366,7 +367,11 @@ public class MailGui {
         t.addLine(IKey.str(EnumChatFormatting.GOLD + mail.getTitle()));
         t.addLine(
             IKey.str(
-                EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.from", typeDisplayName(mail.getType()), mail.getSender(), TIME_FORMAT.format(new Date(mail.getTimestamp())))));
+                EnumChatFormatting.GRAY + UiLang.tr(
+                    "gtit.ui.mail.from",
+                    typeDisplayName(mail.getType()),
+                    mail.getSender(),
+                    TIME_FORMAT.format(new Date(mail.getTimestamp())))));
         if (mail.hasUnclaimedAttachments()) {
             t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.has_unclaimed_attachments")));
         }
@@ -442,7 +447,8 @@ public class MailGui {
 
         // 未选中提示（仅无选中邮件时显示）
         detail.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.select_a_mail_to_read"))).pos(0, 48)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.select_a_mail_to_read")))
+                .pos(0, 48)
                 .size(DETAIL_W, 12)
                 .textAlign(Alignment.Center)
                 .shadow(false)
@@ -462,7 +468,11 @@ public class MailGui {
         detail.child(new TextWidget<>(IKey.dynamic(() -> {
             Mail mail = selectedMail();
             if (mail == null) return "";
-            return UiLang.tr("gtit.ui.mail.from_2", mail.getSender(), TIME_FORMAT.format(new Date(mail.getTimestamp())), typeDisplayName(mail.getType()));
+            return UiLang.tr(
+                "gtit.ui.mail.from_2",
+                mail.getSender(),
+                TIME_FORMAT.format(new Date(mail.getTimestamp())),
+                typeDisplayName(mail.getType()));
         })).pos(4, 14)
             .size(DETAIL_W - 8, 8)
             .textAlign(Alignment.Center)
@@ -511,14 +521,17 @@ public class MailGui {
                 .overlay(IKey.dynamic(() -> {
                     Mail mail = selectedMail();
                     return mail == null || mail.getAttachments()
-                        .isEmpty() ? UiLang.tr("gtit.ui.mail.no_attachments") : mail.hasUnclaimedAttachments() ? UiLang.tr("gtit.ui.mail.claim") : UiLang.tr("gtit.ui.mail.claimed");
+                        .isEmpty() ? UiLang.tr("gtit.ui.mail.no_attachments")
+                            : mail.hasUnclaimedAttachments() ? UiLang.tr("gtit.ui.mail.claim")
+                                : UiLang.tr("gtit.ui.mail.claimed");
                 })
                     .color(() -> claimAvailable() ? NekoVendingTheme.INK : NekoVendingTheme.MUTED)
                     .shadow(false))
                 .tooltipBuilder(t -> {
                     Mail mail = selectedMail();
                     if (mail != null && mail.hasUnclaimedAttachments()) {
-                        t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.claim_all_attachments")));
+                        t.addLine(
+                            IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.claim_all_attachments")));
                     }
                 })
                 .tooltipAutoUpdate(true)
@@ -554,7 +567,8 @@ public class MailGui {
                     t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.mail.delete_mail")));
                     Mail mail = selectedMail();
                     if (mail != null && mail.hasUnclaimedAttachments()) {
-                        t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.claim_attachments_first")));
+                        t.addLine(
+                            IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.claim_attachments_first")));
                     }
                 })
                 .tooltipAutoUpdate(true)
@@ -596,7 +610,10 @@ public class MailGui {
             .size(FIELD_W, FIELD_H);
         recipientField.tooltipBuilder(t -> {
             t.addLine(IKey.str(UiLang.tr("gtit.ui.mail.recipient_name_must_have_joined")));
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_RECIPIENT_LENGTH)));
+            t.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_RECIPIENT_LENGTH)));
         });
         recipientField.tooltipAutoUpdate(true);
         view.child(recipientField);
@@ -613,7 +630,10 @@ public class MailGui {
             .size(FIELD_W, FIELD_H);
         titleField.tooltipBuilder(t -> {
             t.addLine(IKey.str(UiLang.tr("gtit.ui.mail.subject_optional_a_default_is")));
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_TITLE_LENGTH)));
+            t.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_TITLE_LENGTH)));
         });
         titleField.tooltipAutoUpdate(true);
         view.child(titleField);
@@ -631,20 +651,26 @@ public class MailGui {
         composeEditor.setChangeListener(text -> composeContent = text);
         composeEditor.hintText(UiLang.tr("gtit.ui.mail.type_the_message_here"));
         composeEditor.tooltipBuilder(
-            t -> t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_CONTENT_LENGTH))));
+            t -> t.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.mail.max_characters", MailActionPacket.MAX_CONTENT_LENGTH))));
         composeEditor.tooltipAutoUpdate(true);
         view.child(composeEditor);
 
         // ---- 附件说明 ----
         view.child(
             new TextWidget<>(
-                IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.attachments_items_in_the_input", MailManager.MAX_ATTACHMENTS)))
-                    .pos(4, EDITOR_Y + EDITOR_H + 4)
-                    .size(166, 8)
-                    .scale(0.7f)
-                    .shadow(false));
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.mail.attachments_items_in_the_input", MailManager.MAX_ATTACHMENTS)))
+                            .pos(4, EDITOR_Y + EDITOR_H + 4)
+                            .size(166, 8)
+                            .scale(0.7f)
+                            .shadow(false));
         view.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.items_are_taken_only_on"))).pos(4, EDITOR_Y + EDITOR_H + 13)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.items_are_taken_only_on")))
+                .pos(4, EDITOR_Y + EDITOR_H + 13)
                 .size(166, 8)
                 .scale(0.7f)
                 .shadow(false));
@@ -657,17 +683,25 @@ public class MailGui {
                 .hoverBackground(NekoVendingTheme.face(() -> false, () -> composeSendAvailable(machine), true))
                 .overlay(
                     IKey.dynamic(
-                        () -> System.currentTimeMillis() - lastComposeSendMs < COMPOSE_COOLDOWN_MS ? UiLang.tr("gtit.ui.mail.wait") : UiLang.tr("gtit.ui.mail.send"))
+                        () -> System.currentTimeMillis() - lastComposeSendMs < COMPOSE_COOLDOWN_MS
+                            ? UiLang.tr("gtit.ui.mail.wait")
+                            : UiLang.tr("gtit.ui.mail.send"))
                         .color(() -> composeSendAvailable(machine) ? NekoVendingTheme.INK : NekoVendingTheme.MUTED)
                         .shadow(false))
                 .tooltipBuilder(t -> {
                     t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.mail.send_mail")));
                     t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.items_in_the_input_slots")));
                     if (machine == null) {
-                        t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.mail.machine_not_located_sending_unavailable")));
+                        t.addLine(
+                            IKey.str(
+                                EnumChatFormatting.RED
+                                    + UiLang.tr("gtit.ui.mail.machine_not_located_sending_unavailable")));
                     } else if (composeRecipient.trim()
                         .isEmpty()) {
-                            t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.enter_a_recipient_name_first")));
+                            t.addLine(
+                                IKey.str(
+                                    EnumChatFormatting.YELLOW
+                                        + UiLang.tr("gtit.ui.mail.enter_a_recipient_name_first")));
                         }
                 })
                 .tooltipAutoUpdate(true)
@@ -680,7 +714,9 @@ public class MailGui {
                 .size(48, 20)
                 .background(NekoGuiTextures.TEXT_FIELD_BACKGROUND)
                 .overlay(IKey.str(EnumChatFormatting.WHITE + UiLang.tr("gtit.ui.mail.clear")))
-                .tooltipBuilder(t -> t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.clear_recipient_subject_body"))))
+                .tooltipBuilder(
+                    t -> t.addLine(
+                        IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.clear_recipient_subject_body"))))
                 .tooltipAutoUpdate(true)
                 .onMouseTapped(mouse -> {
                     if (mouse != 0) return false;
@@ -859,7 +895,8 @@ public class MailGui {
         if (mail != null) {
             t.addLine(
                 IKey.str(
-                    mail.isAttachmentClaimed() ? EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.claimed") : EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.pending")));
+                    mail.isAttachmentClaimed() ? EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.mail.claimed")
+                        : EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.mail.pending")));
         }
     }
 

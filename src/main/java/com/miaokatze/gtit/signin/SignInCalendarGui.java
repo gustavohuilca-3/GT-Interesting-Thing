@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.signin;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.Calendar;
 import java.util.List;
 
@@ -31,6 +30,7 @@ import com.miaokatze.gtit.client.gui.NekoGuiTextures;
 import com.miaokatze.gtit.client.gui.NekoVendingTheme;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.util.NbtBase64Util;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 签到「活跃」大页 GUI（v1.7.6 G2③ 重构：4 sub-pages）
@@ -268,7 +268,8 @@ public class SignInCalendarGui {
     private static final IDrawable CELL_REWARD = NekoVendingTheme.surface(0xfff8dfaa, NekoVendingTheme.GOLD);
 
     /** 星期表头（周一开头） */
-    private static final String[] WEEKDAY_LABELS = { "gtit.ui.signin.mo", "gtit.ui.signin.tu", "gtit.ui.signin.we", "gtit.ui.signin.th", "gtit.ui.signin.fr", "gtit.ui.signin.sa", "gtit.ui.signin.su" };
+    private static final String[] WEEKDAY_LABELS = { "gtit.ui.signin.mo", "gtit.ui.signin.tu", "gtit.ui.signin.we",
+        "gtit.ui.signin.th", "gtit.ui.signin.fr", "gtit.ui.signin.sa", "gtit.ui.signin.su" };
 
     /** 当月信息缓存（按 yyyy-MM 缓存，跨月自动重算） */
     private static MonthInfo monthInfoCache;
@@ -375,7 +376,12 @@ public class SignInCalendarGui {
     private static IWidget createStatusInfo() {
         return new TextWidget<>(
             IKey.dynamic(
-                () -> EnumChatFormatting.AQUA + UiLang.tr("gtit.ui.signin.total_sign_ins_days_streak", SignInClientData.getTotalDays(), EnumChatFormatting.DARK_GRAY, EnumChatFormatting.GOLD, SignInClientData.getConsecutiveDays()))).pos(0, 12)
+                () -> EnumChatFormatting.AQUA + UiLang.tr(
+                    "gtit.ui.signin.total_sign_ins_days_streak",
+                    SignInClientData.getTotalDays(),
+                    EnumChatFormatting.DARK_GRAY,
+                    EnumChatFormatting.GOLD,
+                    SignInClientData.getConsecutiveDays()))).pos(0, 12)
                         .size(PAGE_WIDTH, 10)
                         .textAlign(Alignment.Center)
                         .shadow(false);
@@ -488,7 +494,14 @@ public class SignInCalendarGui {
         MonthInfo mi = getMonthInfo();
         int day = Integer.parseInt(date.substring(8));
         boolean weekend = DailySignInConfig.isWeekend(date);
-        t.addLine(IKey.str(UiLang.tr("gtit.ui.signin.text", EnumChatFormatting.GOLD, mi.month, day, (weekend ? UiLang.tr("gtit.ui.signin.weekend") : UiLang.tr("gtit.ui.signin.weekday")))));
+        t.addLine(
+            IKey.str(
+                UiLang.tr(
+                    "gtit.ui.signin.text",
+                    EnumChatFormatting.GOLD,
+                    mi.month,
+                    day,
+                    (weekend ? UiLang.tr("gtit.ui.signin.weekend") : UiLang.tr("gtit.ui.signin.weekday")))));
         // 奖励读客户端缓存（服务端同步快照优先）
         boolean overridden = SignInClientData.hasDayOverride(date);
         SignInReward reward = SignInClientData.getEffectiveDayReward(date);
@@ -499,7 +512,8 @@ public class SignInCalendarGui {
             t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.reward", buildRewardText(reward))));
             // 递增提示：仅默认奖励参与递增（覆盖天不递增）
             if (SignInClientData.isIncrementEnabled()) {
-                t.addLine(IKey.str(EnumChatFormatting.DARK_GRAY + UiLang.tr("gtit.ui.signin.coins_grow_with_your_streak")));
+                t.addLine(
+                    IKey.str(EnumChatFormatting.DARK_GRAY + UiLang.tr("gtit.ui.signin.coins_grow_with_your_streak")));
             }
         }
         // v1.7.29 物品奖励逐行列出明细
@@ -519,9 +533,11 @@ public class SignInCalendarGui {
             }
             switch (result) {
                 case SignInClientData.RESULT_SUCCESS -> {
-                    String msg = EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.signin.signed_in_neko_coins", SignInClientData.getLastResultReward());
+                    String msg = EnumChatFormatting.GREEN
+                        + UiLang.tr("gtit.ui.signin.signed_in_neko_coins", SignInClientData.getLastResultReward());
                     if (SignInClientData.getLastResultTierDays() > 0) {
-                        msg += EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.day_streak_chest_unlocked", SignInClientData.getLastResultTierDays());
+                        msg += EnumChatFormatting.GOLD + UiLang
+                            .tr("gtit.ui.signin.day_streak_chest_unlocked", SignInClientData.getLastResultTierDays());
                     }
                     return msg;
                 }
@@ -556,13 +572,16 @@ public class SignInCalendarGui {
             .background(NekoVendingTheme.face(() -> false, () -> signInAvailable(editCallback), false))
             .hoverBackground(NekoVendingTheme.face(() -> false, () -> signInAvailable(editCallback), true))
             .overlay(
-                IKey.dynamic(() -> SignInClientData.hasSignedToday() ? UiLang.tr("gtit.ui.signin.signed") : UiLang.tr("gtit.ui.signin.sign_in"))
+                IKey.dynamic(
+                    () -> SignInClientData.hasSignedToday() ? UiLang.tr("gtit.ui.signin.signed")
+                        : UiLang.tr("gtit.ui.signin.sign_in"))
                     .color(() -> signInAvailable(editCallback) ? NekoVendingTheme.INK : NekoVendingTheme.MUTED)
                     .shadow(false))
             .tooltipBuilder(t -> {
                 // 编辑模式：仅提示，不展示奖励预览
                 if (editCallback != null && editCallback.isEditMode()) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.signin.edit_mode_sign_in_disabled")));
+                    t.addLine(
+                        IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.signin.edit_mode_sign_in_disabled")));
                     t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.click_a_date_tier_slot")));
                     return;
                 }
@@ -576,7 +595,9 @@ public class SignInCalendarGui {
                     t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.signin.click_to_sign_in_and")));
                     if (reward > 0) {
                         t.addLine(
-                            IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.daily_reward_neko_coins_streak", reward, nextConsec)));
+                            IKey.str(
+                                EnumChatFormatting.GRAY
+                                    + UiLang.tr("gtit.ui.signin.daily_reward_neko_coins_streak", reward, nextConsec)));
                     }
                     // 当日物品奖励预览（覆盖/默认奖励中的物品列表）
                     SignInReward dayReward = SignInClientData.getEffectiveDayReward(today);
@@ -585,14 +606,18 @@ public class SignInCalendarGui {
                     SignInRewardTier tier = SignInClientData.getTriggeredTier(nextConsec);
                     if (tier != null && !SignInClientData.hasClaimedTier(tier.getRequiredDays())) {
                         t.addLine(
-                            IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.signing_in_today_also_grants", tier.getRequiredDays())));
+                            IKey.str(
+                                EnumChatFormatting.GOLD + UiLang
+                                    .tr("gtit.ui.signin.signing_in_today_also_grants", tier.getRequiredDays())));
                     }
                     // v1.7.8 任务5：累计阶梯触发提示（累计天数签到后 +1）
                     SignInRewardTier cumTier = SignInClientData
                         .getTriggeredCumulativeTier(SignInClientData.getTotalDays() + 1);
                     if (cumTier != null && !SignInClientData.hasClaimedCumulativeTier(cumTier.getRequiredDays())) {
                         t.addLine(
-                            IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.signing_in_today_also_grants_2", cumTier.getRequiredDays())));
+                            IKey.str(
+                                EnumChatFormatting.GOLD + UiLang
+                                    .tr("gtit.ui.signin.signing_in_today_also_grants_2", cumTier.getRequiredDays())));
                     }
                 }
             })
@@ -630,7 +655,9 @@ public class SignInCalendarGui {
             .overlay(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.signin.global")))
             .tooltipBuilder(t -> {
                 t.addLine(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.edit_the_global_monthly_sign")));
-                t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.scaling_toggle_factor_weekday_weekend")));
+                t.addLine(
+                    IKey.str(
+                        EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.scaling_toggle_factor_weekday_weekend")));
             })
             .tooltipAutoUpdate(true)
             .onMouseTapped(mouse -> {
@@ -672,7 +699,8 @@ public class SignInCalendarGui {
 
         // ---- v1.7.8 任务5：累计签到区块（连续区块下方） ----
         view.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.total_sign_in_rewards"))).pos(0, CUM_TITLE_Y)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.total_sign_in_rewards")))
+                .pos(0, CUM_TITLE_Y)
                 .size(PAGE_WIDTH, 10)
                 .textAlign(Alignment.Center)
                 .shadow(false));
@@ -711,7 +739,13 @@ public class SignInCalendarGui {
             if (next == null) {
                 return EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.total_days_all_total_rewards", total);
             }
-            return UiLang.tr("gtit.ui.signin.total_days_day_reward_in", total, next.getRequiredDays(), EnumChatFormatting.GOLD, (next.getRequiredDays() - total), EnumChatFormatting.RESET);
+            return UiLang.tr(
+                "gtit.ui.signin.total_days_day_reward_in",
+                total,
+                next.getRequiredDays(),
+                EnumChatFormatting.GOLD,
+                (next.getRequiredDays() - total),
+                EnumChatFormatting.RESET);
         })).pos(0, CUM_LABEL_Y)
             .size(PAGE_WIDTH, 10)
             .textAlign(Alignment.Center)
@@ -735,7 +769,13 @@ public class SignInCalendarGui {
             }
             // 主体不带格式码（走 widget color 深灰），仅差距天数内嵌 GOLD 高亮，§r 恢复主体色
             // （1.7.10 原版 §r→0x404040，与主体色 0xFF3F3F3F 一致；否则尾部「 天」会继承 GOLD）
-            return UiLang.tr("gtit.ui.signin.streak_days_day_chest_in", consecutive, next.getRequiredDays(), EnumChatFormatting.GOLD, (next.getRequiredDays() - consecutive), EnumChatFormatting.RESET);
+            return UiLang.tr(
+                "gtit.ui.signin.streak_days_day_chest_in",
+                consecutive,
+                next.getRequiredDays(),
+                EnumChatFormatting.GOLD,
+                (next.getRequiredDays() - consecutive),
+                EnumChatFormatting.RESET);
         })).pos(0, PROGRESS_LABEL_Y)
             .size(PAGE_WIDTH, 10)
             .textAlign(Alignment.Center)
@@ -882,20 +922,31 @@ public class SignInCalendarGui {
         SignInRewardTier tier = tierAt(slotIndex, cumulative);
         if (tier == null) {
             if (editCallback != null && editCallback.isEditMode()) {
-                t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.signin.edit_mode_click_to_add", (cumulative ? UiLang.tr("gtit.ui.signin.total") : UiLang.tr("gtit.ui.signin.streak")))));
+                t.addLine(
+                    IKey.str(
+                        EnumChatFormatting.YELLOW + UiLang.tr(
+                            "gtit.ui.signin.edit_mode_click_to_add",
+                            (cumulative ? UiLang.tr("gtit.ui.signin.total") : UiLang.tr("gtit.ui.signin.streak")))));
             } else {
                 t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.no_tier_reward")));
             }
             return;
         }
         t.addLine(
-            IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.day_reward", (cumulative ? UiLang.tr("gtit.ui.signin.total_2") : UiLang.tr("gtit.ui.signin.streak_2")), tier.getRequiredDays())));
+            IKey.str(
+                EnumChatFormatting.GOLD + UiLang.tr(
+                    "gtit.ui.signin.day_reward",
+                    (cumulative ? UiLang.tr("gtit.ui.signin.total_2") : UiLang.tr("gtit.ui.signin.streak_2")),
+                    tier.getRequiredDays())));
         // 奖励明细：货币一行 + 物品逐行（统一奖励模型）
         addRewardLines(t, tier.getReward());
         if (editCallback != null && editCallback.isEditMode()) {
             t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.signin.edit_mode_click_to_edit_2")));
         } else if (isTierClaimed(tier.getRequiredDays(), cumulative)) {
-            t.addLine(IKey.str(EnumChatFormatting.GREEN + (cumulative ? UiLang.tr("gtit.ui.signin.claimed_one_time_only") : UiLang.tr("gtit.ui.signin.claimed_this_month"))));
+            t.addLine(
+                IKey.str(
+                    EnumChatFormatting.GREEN + (cumulative ? UiLang.tr("gtit.ui.signin.claimed_one_time_only")
+                        : UiLang.tr("gtit.ui.signin.claimed_this_month"))));
         } else {
             t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.sent_automatically_on_sign_in")));
         }
@@ -972,7 +1023,8 @@ public class SignInCalendarGui {
         ParentWidget<?> view = new ParentWidget<>().size(PAGE_WIDTH, INNER_HEIGHT);
 
         view.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.daily_online_rewards"))).pos(0, 0)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.daily_online_rewards")))
+                .pos(0, 0)
                 .size(PAGE_WIDTH, 10)
                 .textAlign(Alignment.Center)
                 .shadow(false));
@@ -981,7 +1033,9 @@ public class SignInCalendarGui {
         view.child(
             new TextWidget<>(
                 IKey.dynamic(
-                    () -> EnumChatFormatting.AQUA + UiLang.tr("gtit.ui.signin.online_today", formatDuration(SignInClientData.getOnlineSecondsToday())))).pos(0, ONLINE_STATUS_Y)
+                    () -> EnumChatFormatting.AQUA + UiLang
+                        .tr("gtit.ui.signin.online_today", formatDuration(SignInClientData.getOnlineSecondsToday()))))
+                            .pos(0, ONLINE_STATUS_Y)
                             .size(PAGE_WIDTH, 10)
                             .textAlign(Alignment.Center)
                             .shadow(false));
@@ -993,11 +1047,13 @@ public class SignInCalendarGui {
 
         // 规则说明（静态灰字）
         view.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.online_time_resets_at_midnight"))).pos(0, INNER_HEIGHT - 12)
-                .size(PAGE_WIDTH, 9)
-                .textAlign(Alignment.Center)
-                .scale(0.75f)
-                .shadow(false));
+            new TextWidget<>(
+                IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.online_time_resets_at_midnight")))
+                    .pos(0, INNER_HEIGHT - 12)
+                    .size(PAGE_WIDTH, 9)
+                    .textAlign(Alignment.Center)
+                    .scale(0.75f)
+                    .shadow(false));
 
         return view;
     }
@@ -1104,7 +1160,10 @@ public class SignInCalendarGui {
     private static void buildOnlineTierTooltip(RichTooltip t, int index, SignInEditCallback editCallback) {
         OnlineTimeRewardTier tier = onlineTier(index);
         if (tier == null) return;
-        t.addLine(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.signin.online_reward", formatDuration(tier.getRequiredSeconds()))));
+        t.addLine(
+            IKey.str(
+                EnumChatFormatting.GOLD
+                    + UiLang.tr("gtit.ui.signin.online_reward", formatDuration(tier.getRequiredSeconds()))));
         t.addLine(IKey.str(buildOnlineRewardText(tier)));
         if (editCallback != null && editCallback.isEditMode()) {
             t.addLine(IKey.str(EnumChatFormatting.YELLOW + UiLang.tr("gtit.ui.signin.edit_mode_click_to_edit_3")));
@@ -1178,7 +1237,10 @@ public class SignInCalendarGui {
         // 首次入服时间（只读，服务端首次登录自动记录）
         view.child(new TextWidget<>(IKey.dynamic(() -> {
             String firstJoin = SignInClientData.getFirstJoinDate();
-            return EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.first_joined", EnumChatFormatting.YELLOW, (firstJoin.isEmpty() ? UiLang.tr("gtit.ui.signin.unknown") : firstJoin));
+            return EnumChatFormatting.GRAY + UiLang.tr(
+                "gtit.ui.signin.first_joined",
+                EnumChatFormatting.YELLOW,
+                (firstJoin.isEmpty() ? UiLang.tr("gtit.ui.signin.unknown") : firstJoin));
         })).pos(0, 14)
             .size(PAGE_WIDTH, 10)
             .textAlign(Alignment.Center)
@@ -1190,7 +1252,8 @@ public class SignInCalendarGui {
 
         // 格式说明（静态灰字）
         view.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.date_format_mm_dd_e"))).pos(0, INNER_HEIGHT - 12)
+            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.date_format_mm_dd_e")))
+                .pos(0, INNER_HEIGHT - 12)
                 .size(PAGE_WIDTH, 9)
                 .textAlign(Alignment.Center)
                 .scale(0.75f)
@@ -1227,7 +1290,9 @@ public class SignInCalendarGui {
                 .size(40, FIELD_H)
                 .background(NekoGuiTextures.TEXT_FIELD_BACKGROUND)
                 .overlay(IKey.str(EnumChatFormatting.WHITE + UiLang.tr("gtit.ui.signin.save")))
-                .tooltipBuilder(t -> t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.save_birthday_to_the_server"))))
+                .tooltipBuilder(
+                    t -> t.addLine(
+                        IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.save_birthday_to_the_server"))))
                 .tooltipAutoUpdate(true)
                 .onMouseTapped(mouse -> {
                     // 客户端预校验格式（服务端仍权威校验，双重防线）
@@ -1252,10 +1317,13 @@ public class SignInCalendarGui {
             .size(PAGE_WIDTH, ANNIV_ROW_Y - 48 + ANNIV_MAX_ROWS * ANNIV_ROW_H);
 
         list.child(
-            new TextWidget<>(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.custom_anniversaries_max", ANNIV_MAX_ROWS))).pos(4, 0)
-                .size(PAGE_WIDTH - 8, 9)
-                .scale(0.8f)
-                .shadow(false));
+            new TextWidget<>(
+                IKey.str(
+                    EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.custom_anniversaries_max", ANNIV_MAX_ROWS)))
+                        .pos(4, 0)
+                        .size(PAGE_WIDTH - 8, 9)
+                        .scale(0.8f)
+                        .shadow(false));
 
         for (int i = 0; i < ANNIV_MAX_ROWS; i++) {
             final int index = i;
@@ -1280,7 +1348,9 @@ public class SignInCalendarGui {
                     .size(12, 12)
                     .background(NekoGuiTextures.MAIL_TRASH)
                     .disableHoverBackground()
-                    .tooltipBuilder(t -> t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.signin.delete_this_anniversary"))))
+                    .tooltipBuilder(
+                        t -> t.addLine(
+                            IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.signin.delete_this_anniversary"))))
                     .tooltipAutoUpdate(true)
                     .onMouseTapped(mouse -> {
                         if (mouse == 0 && anniversaryAt(index) != null) {
@@ -1307,7 +1377,8 @@ public class SignInCalendarGui {
             .size(62, FIELD_H);
         nameField.tooltipBuilder(t -> {
             t.addLine(IKey.str(UiLang.tr("gtit.ui.signin.anniversary_name")));
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.max_characters", MAX_ANNIV_NAME_LENGTH)));
+            t.addLine(
+                IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.signin.max_characters", MAX_ANNIV_NAME_LENGTH)));
         });
         nameField.tooltipAutoUpdate(true);
         row.child(nameField);
