@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntSupplier;
 
@@ -25,6 +24,7 @@ import com.cleanroommc.modularui.widgets.ItemDisplayWidget;
 import com.cleanroommc.modularui.widgets.TextWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * V2 猫猫币余额显示组件（带 serp 缓动动画和弹出按钮）
@@ -177,7 +177,9 @@ public class NekoCoinDisplayV2 extends Flow {
             if (meAmountSupplier != null) {
                 int meAmt = meAmountSupplier.getAsInt();
                 if (meAmt > 0) {
-                    builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.coin_display.me_network", meAmt)));
+                    builder.addLine(
+                        IKey.str(
+                            EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.coin_display.me_network", meAmt)));
                 }
             }
             builder.emptyLine();
@@ -205,10 +207,14 @@ public class NekoCoinDisplayV2 extends Flow {
             .tooltipDynamic(builder -> {
                 builder.clearText();
                 NekoVendingTheme.tooltip((com.cleanroommc.modularui.screen.RichTooltip) builder);
-                builder.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.coin_display.import_from_the_me_network", displayName)));
+                builder.addLine(
+                    IKey.str(
+                        EnumChatFormatting.LIGHT_PURPLE
+                            + UiLang.tr("gtit.ui.coin_display.import_from_the_me_network", displayName)));
                 if (meImportAmountSupplier != null) {
                     int meAmt = meImportAmountSupplier.getAsInt();
-                    builder.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.coin_display.me_balance", meAmt)));
+                    builder.addLine(
+                        IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.coin_display.me_balance", meAmt)));
                 }
                 builder.setAutoUpdate(true);
             });

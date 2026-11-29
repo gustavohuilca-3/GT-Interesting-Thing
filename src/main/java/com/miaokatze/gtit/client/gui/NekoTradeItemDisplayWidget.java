@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 
@@ -21,6 +20,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widgets.ItemDisplayWidget;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.v2.NekoBigItemStack;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 交易显示渲染组件
@@ -450,7 +450,8 @@ public class NekoTradeItemDisplayWidget extends ItemDisplayWidget implements Int
                 : display.getCooldownRemaining() > 0 ? formatCooldown(display.getCooldownRemaining())
                     : display.isTradeable() ? UiLang.tr("gtit.ui.trade_item_display_widget.available")
                         : display.getTradeFailure()
-                            .isEmpty() ? UiLang.tr("gtit.ui.trade_item_display_widget.conditions_not_met") : display.getTradeFailure();
+                            .isEmpty() ? UiLang.tr("gtit.ui.trade_item_display_widget.conditions_not_met")
+                                : display.getTradeFailure();
     }
 
     /** Display abbreviation only; complete exact long quantities remain in the detail and tooltip. */
@@ -496,7 +497,13 @@ public class NekoTradeItemDisplayWidget extends ItemDisplayWidget implements Int
                 context);
         }
         drawOverflow(strip, x, y);
-        if (total == 0) GuiDraw.drawText(fit(UiLang.tr("gtit.ui.trade_item_display_widget.no_cost"), available, .7f), x, y + 5, .7f, NekoVendingTheme.MUTED, false);
+        if (total == 0) GuiDraw.drawText(
+            fit(UiLang.tr("gtit.ui.trade_item_display_widget.no_cost"), available, .7f),
+            x,
+            y + 5,
+            .7f,
+            NekoVendingTheme.MUTED,
+            false);
     }
 
     private void drawToken(ItemStack stack, long amount, int x, int y, ModularGuiContext context) {

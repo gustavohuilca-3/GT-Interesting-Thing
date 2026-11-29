@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.function.IntConsumer;
 
 import net.minecraft.util.EnumChatFormatting;
@@ -13,6 +12,7 @@ import com.cleanroommc.modularui.widgets.ButtonWidget;
 import com.cleanroommc.modularui.widgets.Dialog;
 import com.cleanroommc.modularui.widgets.TextWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 默认贸易组同步弹框（v1.8.17 引入；v1.8.18 修复按钮行布局；v1.8.21 两场景定型）
@@ -76,10 +76,13 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
     /** 提示文案（按模式取文案） */
     private TextWidget<?> buildMessage() {
         return new TextWidget<>(
-            IKey.dynamic(() -> EnumChatFormatting.WHITE + (this.forceMode ? UiLang.tr("gtit.ui.default_trade_sync_dialog.the_default_trade_group_was") : UiLang.tr("gtit.ui.default_trade_sync_dialog.default_trade_group_updated_sync")))).top(12)
-                .widthRel(0.9f)
-                .height(24)
-                .horizontalCenter();
+            IKey.dynamic(
+                () -> EnumChatFormatting.WHITE
+                    + (this.forceMode ? UiLang.tr("gtit.ui.default_trade_sync_dialog.the_default_trade_group_was")
+                        : UiLang.tr("gtit.ui.default_trade_sync_dialog.default_trade_group_updated_sync")))).top(12)
+                            .widthRel(0.9f)
+                            .height(24)
+                            .horizontalCenter();
     }
 
     /**
@@ -123,7 +126,8 @@ public class NekoDefaultTradeSyncDialog extends Dialog<Integer> {
                 new ButtonWidget<>().size(96, 16)
                     .left(87)
                     .overlay(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.no_don_t_ask_again")))
-                    .tooltipBuilder(t -> t.addLine(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.keep_as_is_and_skip"))))
+                    .tooltipBuilder(
+                        t -> t.addLine(IKey.str(UiLang.tr("gtit.ui.default_trade_sync_dialog.keep_as_is_and_skip"))))
                     .onMouseTapped(mouse -> {
                         this.closeWith(RESULT_NEVER);
                         return true;

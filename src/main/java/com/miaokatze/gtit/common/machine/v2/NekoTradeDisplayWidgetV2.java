@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.common.machine.v2;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -24,6 +23,7 @@ import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.v2.NekoBigItemStack;
 import com.miaokatze.gtit.trade.v2.NekoTrade;
 import com.miaokatze.gtit.trade.v2.NekoTradeGroup;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * V2 交易显示 Widget
@@ -166,7 +166,9 @@ public class NekoTradeDisplayWidgetV2 extends ItemDisplayWidget implements Inter
             .isEmpty() || !currencyEntries.isEmpty();
         if (hasRequirements) {
             builder.emptyLine();
-            builder.addLine(EnumChatFormatting.DARK_GREEN + UiLang.tr("gtit.ui.trade_display_widget.cost", EnumChatFormatting.ITALIC));
+            builder.addLine(
+                EnumChatFormatting.DARK_GREEN
+                    + UiLang.tr("gtit.ui.trade_display_widget.cost", EnumChatFormatting.ITALIC));
 
             // 猫猫币花费（逐条货币一行）
             for (NekoBigItemStack currencyEntry : currencyEntries) {
@@ -195,13 +197,15 @@ public class NekoTradeDisplayWidgetV2 extends ItemDisplayWidget implements Inter
         // --- BQ 锁定状态（金色）---
         if (bqLocked) {
             builder.emptyLine();
-            builder.addLine(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.trade_display_widget.bq_locked_required_quest_not"));
+            builder.addLine(
+                EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.trade_display_widget.bq_locked_required_quest_not"));
         }
 
         // --- 冷却时间（青色）---
         if (cooldownRemaining > 0) {
             builder.emptyLine();
-            builder.addLine(EnumChatFormatting.AQUA + UiLang.tr("gtit.ui.trade_display_widget.cooldown_s", cooldownRemaining));
+            builder.addLine(
+                EnumChatFormatting.AQUA + UiLang.tr("gtit.ui.trade_display_widget.cooldown_s", cooldownRemaining));
         }
 
         // --- 操作提示（灰色）---

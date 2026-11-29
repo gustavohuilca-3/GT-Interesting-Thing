@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,6 +22,7 @@ import com.cleanroommc.modularui.widget.ParentWidget;
 import com.cleanroommc.modularui.widget.Widget;
 import com.cleanroommc.modularui.widgets.textfield.TextFieldWidget;
 import com.miaokatze.gtit.client.nei.NekoEmbeddedNeiSession;
+import com.miaokatze.gtit.util.UiLang;
 
 import cpw.mods.fml.common.Loader;
 

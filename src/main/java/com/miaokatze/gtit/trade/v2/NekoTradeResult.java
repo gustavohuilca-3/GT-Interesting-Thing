@@ -3,6 +3,8 @@
 
 package com.miaokatze.gtit.trade.v2;
 
+import com.miaokatze.gtit.util.UiLang;
+
 /**
  * 交易执行结果
  * <p>
@@ -44,7 +46,9 @@ public class NekoTradeResult {
 
     private NekoTradeResult(Status status, String message) {
         this.status = status;
-        this.message = message != null && message.length() > 1024 ? UiLang.tr("gtit.ui.status_codec.see_the_trade_requirements", message.substring(0, 1000)) : message;
+        this.message = message != null && message.length() > 1024
+            ? UiLang.tr("gtit.ui.status_codec.see_the_trade_requirements", message.substring(0, 1000))
+            : message;
     }
 
     /**

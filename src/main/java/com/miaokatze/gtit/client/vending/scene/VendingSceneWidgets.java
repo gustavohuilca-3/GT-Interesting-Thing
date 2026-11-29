@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.vending.scene;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -27,6 +26,7 @@ import com.miaokatze.gtit.gui.vm.scene.VendingSceneFrames;
 import com.miaokatze.gtit.gui.vm.scene.VendingSceneFrames.Entry;
 import com.miaokatze.gtit.gui.vm.scene.VendingScenePicking;
 import com.miaokatze.gtit.gui.vm.scene.VendingSceneViewDefaults;
+import com.miaokatze.gtit.util.UiLang;
 import com.miaokatze.miaokatzecore.api.miaovision.SceneBody;
 import com.miaokatze.miaokatzecore.api.miaovision.SceneBounds;
 import com.miaokatze.miaokatzecore.api.miaovision.ScenePresentation;
@@ -58,7 +58,11 @@ public final class VendingSceneWidgets {
                     .size(32, 20));
         io.getSceneMount()
             .child(
-                NekoVendingTheme.button(() -> view.paused ? UiLang.tr("gtit.ui.vending_scene_widgets.resume") : UiLang.tr("gtit.ui.vending_scene_widgets.pause"), () -> view.paused = !view.paused)
+                NekoVendingTheme
+                    .button(
+                        () -> view.paused ? UiLang.tr("gtit.ui.vending_scene_widgets.resume")
+                            : UiLang.tr("gtit.ui.vending_scene_widgets.pause"),
+                        () -> view.paused = !view.paused)
                     .left(34)
                     .bottom(0)
                     .size(32, 20)
@@ -66,7 +70,10 @@ public final class VendingSceneWidgets {
         io.getSceneMount()
             .child(
                 NekoVendingTheme
-                    .button(() -> view.reducedMotion ? UiLang.tr("gtit.ui.vending_scene_widgets.static") : UiLang.tr("gtit.ui.vending_scene_widgets.animated"), () -> view.reducedMotion = !view.reducedMotion)
+                    .button(
+                        () -> view.reducedMotion ? UiLang.tr("gtit.ui.vending_scene_widgets.static")
+                            : UiLang.tr("gtit.ui.vending_scene_widgets.animated"),
+                        () -> view.reducedMotion = !view.reducedMotion)
                     .left(68)
                     .bottom(0)
                     .size(32, 20));
@@ -88,13 +95,19 @@ public final class VendingSceneWidgets {
                     .heightRelOffset(1, -91));
         io.getOutputStatsMount()
             .child(
-                NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.take_all"), () -> bridge.take(view.selected(), 0, 0))
+                NekoVendingTheme
+                    .button(
+                        () -> UiLang.tr("gtit.ui.vending_scene_widgets.take_all"),
+                        () -> bridge.take(view.selected(), 0, 0))
                     .bottom(67)
                     .fullWidth()
                     .height(20));
         io.getOutputStatsMount()
             .child(
-                NekoVendingTheme.button(() -> UiLang.tr("gtit.ui.vending_scene_widgets.take_half"), () -> bridge.take(view.selected(), 1, 0))
+                NekoVendingTheme
+                    .button(
+                        () -> UiLang.tr("gtit.ui.vending_scene_widgets.take_half"),
+                        () -> bridge.take(view.selected(), 1, 0))
                     .bottom(45)
                     .fullWidth()
                     .height(20));

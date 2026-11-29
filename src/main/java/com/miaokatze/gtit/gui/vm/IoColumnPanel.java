@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.gui.vm;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,6 +20,7 @@ import com.miaokatze.gtit.common.machine.v2.MeTransferEntry;
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.NekoWallet;
 import com.miaokatze.gtit.trade.NekoWalletManager;
+import com.miaokatze.gtit.util.UiLang;
 
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 
@@ -128,19 +128,21 @@ public final class IoColumnPanel {
             input.child(itemSlot);
         }
         input.child(
-            NekoVendingTheme.button(
-                () -> UiLang.tr("gtit.ui.io_column_panel.eject_input"),
-                () -> gui.coinOps.getEjectItemsSync()
-                    .setValue(true))
+            NekoVendingTheme
+                .button(
+                    () -> UiLang.tr("gtit.ui.io_column_panel.eject_input"),
+                    () -> gui.coinOps.getEjectItemsSync()
+                        .setValue(true))
                 .right(72)
                 .top(0)
                 .size(68, 19)
                 .addTooltipLine(UiLang.tr("gtit.ui.io_column_panel.send_input_items_to_the")));
         input.child(
-            NekoVendingTheme.button(
-                () -> UiLang.tr("gtit.ui.io_column_panel.eject_coins"),
-                () -> gui.coinOps.getEjectAllCoinsSync()
-                    .setValue(true))
+            NekoVendingTheme
+                .button(
+                    () -> UiLang.tr("gtit.ui.io_column_panel.eject_coins"),
+                    () -> gui.coinOps.getEjectAllCoinsSync()
+                        .setValue(true))
                 .right(0)
                 .top(0)
                 .size(68, 19)

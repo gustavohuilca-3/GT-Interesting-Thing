@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.currency;
 
-import com.miaokatze.gtit.util.UiLang;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -11,6 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.miaokatze.gtit.common.api.enums.GTITItemList;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 猫猫币货币注册表

@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.trade.v2;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -13,6 +12,7 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.miaokatze.gtit.currency.NekoCurrencyRegistrar;
 import com.miaokatze.gtit.trade.NekoWallet;
+import com.miaokatze.gtit.util.UiLang;
 
 /** Select one complete option per slot, then solve shared stock allocation as a flow network. */
 public final class NekoTradeMatcher {
@@ -101,7 +101,8 @@ public final class NekoTradeMatcher {
             return true;
         });
         for (NekoBigItemStack slot : required) {
-            if (slot.getStackSize() <= 0) return new Check(null, UiLang.tr("gtit.ui.trade_matcher.invalid_material_amount_in_the"));
+            if (slot.getStackSize() <= 0)
+                return new Check(null, UiLang.tr("gtit.ui.trade_matcher.invalid_material_amount_in_the"));
             if (slot.getAlternatives()
                 .isEmpty()) fixed.add(slot);
             else branching.add(slot);
@@ -116,7 +117,8 @@ public final class NekoTradeMatcher {
         Deficit best = new Deficit();
         diagnose(branching, fixed, 0, matchingSupplies, trade.isRecordNBT(), budget, best);
         if (best.chosen == null) return new Check(null, UiLang.tr("gtit.ui.trade.cannot_resolve_materials"));
-        StringBuilder message = new StringBuilder(UiLang.tr(branching.isEmpty() ? "gtit.ui.trade.missing" : "gtit.ui.trade.missing_option"));
+        StringBuilder message = new StringBuilder(
+            UiLang.tr(branching.isEmpty() ? "gtit.ui.trade.missing" : "gtit.ui.trade.missing_option"));
         int headerLength = message.length();
         for (int i = 0; i < best.missing.length; i++) {
             if (best.missing[i] <= 0) continue;

@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.trade.v2;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,6 +14,7 @@ import net.minecraft.item.ItemStack;
 import com.miaokatze.gtit.trade.NekoWallet;
 import com.miaokatze.gtit.trade.NekoWalletManager;
 import com.miaokatze.gtit.trade.TeamDataProvider;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 交易执行器单例，替代 VM 的 processTradeOnServer
@@ -256,7 +256,9 @@ public class NekoTradeExecutor {
         int maxTradesInCooldown = getMaxTradesInCooldown(playerId);
         if (!history.canTrade(group.getCooldown(), maxTradesInCooldown, group.getMaxTrades())) {
             if (group.getCooldown() == -1 && history.getTradeCount() > 0) {
-                return NekoTradeResult.fail(NekoTradeResult.Status.ONE_TIME_REDEEMED, UiLang.tr("gtit.ui.trade_executor.already_redeemed_one_time_only"));
+                return NekoTradeResult.fail(
+                    NekoTradeResult.Status.ONE_TIME_REDEEMED,
+                    UiLang.tr("gtit.ui.trade_executor.already_redeemed_one_time_only"));
             }
             // 区分是已达最大次数还是冷却中
             if (group.getMaxTrades() != -1 && history.getTradeCount() >= group.getMaxTrades()) {
@@ -351,8 +353,9 @@ public class NekoTradeExecutor {
             NekoTradeMatcher.Check matching = NekoTradeMatcher.check(trade, wallet, inputSlots);
             NekoTradeMatcher.Plan plan = matching.plan;
             if (plan == null) return NekoTradeResult.fail(NekoTradeResult.Status.INSUFFICIENT_ITEMS, matching.failure);
-            if (!meCompensationFits(plan))
-                return NekoTradeResult.fail(NekoTradeResult.Status.INSUFFICIENT_ITEMS, UiLang.tr("gtit.ui.trade_executor.too_many_me_items_needed"));
+            if (!meCompensationFits(plan)) return NekoTradeResult.fail(
+                NekoTradeResult.Status.INSUFFICIENT_ITEMS,
+                UiLang.tr("gtit.ui.trade_executor.too_many_me_items_needed"));
             Map<String, Integer> walletDeducted = new LinkedHashMap<>();
             List<ItemStack> meExtracted = new ArrayList<>();
             ItemStack[] originalInputs = inputSlots.getCopyOfInputs();

@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.nei;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -25,6 +24,7 @@ import com.miaokatze.gtit.trade.v2.NekoBqQuestIdParser;
 import com.miaokatze.gtit.trade.v2.NekoTrade;
 import com.miaokatze.gtit.trade.v2.NekoTradeDatabase;
 import com.miaokatze.gtit.trade.v2.NekoTradeGroup;
+import com.miaokatze.gtit.util.UiLang;
 
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.GuiRecipe;
@@ -228,7 +228,10 @@ public final class NekoTradeRecipeHandler extends TemplateRecipeHandler {
             if (PREVIOUS.contains(position) || NEXT.contains(position)) tooltip.add(text("paging_hint"));
             if (new Rectangle(0, 0, 166, 10).contains(position)) {
                 tooltip.add(
-                    text("group", UiLang.content(NekoPageRegistry.getPageName(recipe.group.getTabId())), recipe.group.getOrderId()));
+                    text(
+                        "group",
+                        UiLang.content(NekoPageRegistry.getPageName(recipe.group.getTabId())),
+                        recipe.group.getOrderId()));
                 tooltip.add(
                     recipe.group.getId()
                         .toString());

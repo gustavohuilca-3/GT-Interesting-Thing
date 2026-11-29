@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.gui.vm;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,6 +36,7 @@ import com.miaokatze.gtit.trade.v2.NekoTradeExecutor;
 import com.miaokatze.gtit.trade.v2.NekoTradeGroup;
 import com.miaokatze.gtit.trade.v2.NekoTradeHistory;
 import com.miaokatze.gtit.trade.v2.NekoTradeResult;
+import com.miaokatze.gtit.util.UiLang;
 
 /** Per-window trade status. A click sends one row; ordinary polling publishes changes to shared state. */
 public final class StatusCodec {
@@ -57,7 +57,9 @@ public final class StatusCodec {
 
         public TradeStatus {
             if (failure.length() > MAX_FAILURE_LENGTH) {
-                failure = UiLang.tr("gtit.ui.status_codec.see_the_trade_requirements", failure.substring(0, MAX_FAILURE_LENGTH - 16));
+                failure = UiLang.tr(
+                    "gtit.ui.status_codec.see_the_trade_requirements",
+                    failure.substring(0, MAX_FAILURE_LENGTH - 16));
             }
         }
     }

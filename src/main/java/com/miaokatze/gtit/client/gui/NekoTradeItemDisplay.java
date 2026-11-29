@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -17,6 +16,7 @@ import com.miaokatze.gtit.trade.v2.NekoBigItemStack;
 import com.miaokatze.gtit.trade.v2.NekoTrade;
 import com.miaokatze.gtit.trade.v2.NekoTradeDefinition;
 import com.miaokatze.gtit.trade.v2.NekoTradeGroup;
+import com.miaokatze.gtit.util.UiLang;
 
 /**
  * 交易显示数据类
@@ -51,7 +51,9 @@ public class NekoTradeItemDisplay {
         if (entry == null) return;
         boolean multi = !entry.getAlternatives()
             .isEmpty();
-        if (multi) tooltip.addLine(color + (output ? UiLang.tr("gtit.ui.trade_item_display.gives_one_at_random") : UiLang.tr("gtit.ui.trade_item_display.fully_meet_one_of_these")));
+        if (multi) tooltip.addLine(
+            color + (output ? UiLang.tr("gtit.ui.trade_item_display.gives_one_at_random")
+                : UiLang.tr("gtit.ui.trade_item_display.fully_meet_one_of_these")));
         describeOption(tooltip, entry, output, color);
         for (NekoBigItemStack option : entry.getAlternatives()) describeOption(tooltip, option, output, color);
     }
@@ -63,7 +65,11 @@ public class NekoTradeItemDisplay {
             : option.getBaseStack()
                 .getDisplayName();
         tooltip.addLine(
-            color + "  " + option.getStackSize() + " × " + name + (output && option.hasOreDict() ? UiLang.tr("gtit.ui.trade_item_display.random_item") : ""));
+            color + "  "
+                + option.getStackSize()
+                + " × "
+                + name
+                + (output && option.hasOreDict() ? UiLang.tr("gtit.ui.trade_item_display.random_item") : ""));
     }
 
     // ==================== 字段 ====================

@@ -3,7 +3,6 @@
 
 package com.miaokatze.gtit.client.gui;
 
-import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 import java.util.Random;
 
@@ -20,6 +19,7 @@ import com.cleanroommc.modularui.theme.WidgetThemeEntry;
 import com.cleanroommc.modularui.widget.Widget;
 import com.gtnewhorizons.modularui.api.GlStateManager;
 import com.miaokatze.gtit.common.machine.v2.MeTransferEntry;
+import com.miaokatze.gtit.util.UiLang;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -378,9 +378,17 @@ public class NekoMeTransferParticleWidget extends Widget<NekoMeTransferParticleW
      */
     private void buildTooltip(RichTooltip tooltip) {
         if (queueRef != null && !queueRef.isEmpty()) {
-            tooltip.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.me_transfer_particle_widget.items_are_being_sent_to")));
-            tooltip.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.me_transfer_particle_widget.click_an_item_to_take")));
-            tooltip.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.me_transfer_particle_widget.items_still_queued", queueRef.size())));
+            tooltip.addLine(
+                IKey.str(
+                    EnumChatFormatting.LIGHT_PURPLE
+                        + UiLang.tr("gtit.ui.me_transfer_particle_widget.items_are_being_sent_to")));
+            tooltip.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.me_transfer_particle_widget.click_an_item_to_take")));
+            tooltip.addLine(
+                IKey.str(
+                    EnumChatFormatting.GRAY
+                        + UiLang.tr("gtit.ui.me_transfer_particle_widget.items_still_queued", queueRef.size())));
         }
     }
 
