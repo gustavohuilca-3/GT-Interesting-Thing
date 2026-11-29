@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.gui.vm;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -514,7 +515,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
         // 三页底部内容暂时被背包行遮挡属已裁决的过渡态（G2 重写三页布局时根除，不发布中间态）。
         ParentWidget<?> bag = new ParentWidget<>().background(NekoVendingTheme.PANEL);
         bag.child(
-            IKey.str("玩家背包")
+            IKey.str(UiLang.tr("gtit.ui.main.inventory"))
                 .color(NekoVendingTheme.INK)
                 .asWidget()
                 .pos(5, 3));
@@ -621,7 +622,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                     text -> { if (embeddedNei != null) embeddedNei.setSearch(text); }))
             .autoUpdateOnChange(true)
             .setMaxLength(256)
-            .hintText("搜索物品 / @模组")
+            .hintText(UiLang.tr("gtit.ui.main.search_item_mod"))
             .setTextColor(NekoVendingTheme.INK)
             .background(NekoVendingTheme.INPUT)
             .left(0)
@@ -631,9 +632,9 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
             .setEnabledIf(w -> embeddedNei != null && embeddedNei.isActive())
             .tooltipBuilder(
                 t -> NekoVendingTheme.tooltip(t)
-                    .addLine("NEI 原生搜索；右键清空；支持 Ctrl+A/C/V、中文输入")
-                    .addLine("其他搜索前缀遵循当前 NEI 设置")
-                    .addLine("左键选取或按住拖到编辑槽；右键选取 1 个；Esc 取消选取"));
+                    .addLine(UiLang.tr("gtit.ui.main.native_nei_search_right_click"))
+                    .addLine(UiLang.tr("gtit.ui.main.other_search_prefixes_follow_your"))
+                    .addLine(UiLang.tr("gtit.ui.main.left_click_or_drag_to")));
         catalog.child(catalogSearchInput);
         catalog.child(
             new TextFieldWidget().name("nekoCatalogQuantity")
@@ -648,13 +649,13 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 .setEnabledIf(w -> embeddedNei != null && embeddedNei.isActive())
                 .tooltipBuilder(
                     t -> NekoVendingTheme.tooltip(t)
-                        .addLine("选取数量：1～2147483647（离开输入框后生效）")
-                        .addLine("交易槽使用此数量；抽奖幻影槽保留原堆叠上限和同物品增减规则")
-                        .addLine("选取后可连续配置多个槽；点击空白或按 Esc 取消")));
+                        .addLine(UiLang.tr("gtit.ui.main.pick_amount_1_2147483647_applies"))
+                        .addLine(UiLang.tr("gtit.ui.main.trade_slots_use_it_lottery"))
+                        .addLine(UiLang.tr("gtit.ui.main.fill_several_slots_in_a"))));
         panel.child(place(catalog, this::activeCatalog));
         panel.child(
             place(
-                IKey.str("NEI 未安装\n目录不可用；仍可从背包光标编辑上方物品槽")
+                IKey.str(UiLang.tr("gtit.ui.main.nei_not_installed_catalog_unavailable"))
                     .color(NekoVendingTheme.MUTED)
                     .asWidget()
                     .background(NekoVendingTheme.PANEL)
@@ -861,7 +862,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                     if (multiblock == null) return;
                     boolean ok = multiblock.retrieveEarliestMeTransferItem();
                     if (ok) {
-                        tradeResultMessage = "已取回 ME 传输队列中的物品";
+                        tradeResultMessage = UiLang.tr("gtit.ui.main.retrieved_the_items_queued_for");
                         if (tradeResultSync != null) {
                             tradeResultSync.setValue(tradeResultMessage);
                         }
@@ -1724,13 +1725,13 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
     private ParentWidget<?> createHeader() {
         ParentWidget<?> header = new ParentWidget<>().background(NekoVendingTheme.PANEL);
         header.child(
-            IKey.str("多功能猫猫售货机")
+            IKey.str(UiLang.tr("gtit.ui.main.neko_vending_machine"))
                 .color(NekoVendingTheme.INK)
                 .asWidget()
                 .pos(10, 7)
                 .height(12));
         header.child(
-            IKey.dynamic(() -> isEditModeActive() ? "编辑模式" : "")
+            IKey.dynamic(() -> isEditModeActive() ? UiLang.tr("gtit.ui.main.edit_mode") : "")
                 .color(NekoVendingTheme.GREEN)
                 .asWidget()
                 .right(14)
@@ -1743,7 +1744,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
         return new ParentWidget<>().background(NekoVendingTheme.PANEL)
             .child(
                 IKey.dynamic(
-                    () -> tradeResultMessage.isEmpty() ? "Shift 点击交易 · Ctrl 收藏 · 真实库存 / 服务端结算" : tradeResultMessage)
+                    () -> tradeResultMessage.isEmpty() ? UiLang.tr("gtit.ui.main.shift_click_trade_ctrl_favorite") : tradeResultMessage)
                     .color(NekoVendingTheme.INK)
                     .asWidget()
                     .pos(8, 3)
@@ -1759,7 +1760,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 super.draw(context, theme);
                 int available = getArea().width - 12;
                 detailLine(
-                    selectedTrade == null ? "当前交易" : selectedTrade.getDisplayItemName(),
+                    selectedTrade == null ? UiLang.tr("gtit.ui.main.current_trade") : selectedTrade.getDisplayItemName(),
                     6,
                     available,
                     .9f,
@@ -1784,13 +1785,13 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 for (com.miaokatze.gtit.trade.v2.NekoBigItemStack item : selectedTrade.getOutputs())
                     outputs.add(detailChoice(item));
                 detailLine(
-                    "需求  " + (needs.isEmpty() ? "无" : String.join(" · ", needs)),
+                    UiLang.tr("gtit.ui.main.needs", (needs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", needs))),
                     36,
                     available,
                     .8f,
                     NekoVendingTheme.INK);
                 detailLine(
-                    "产出  " + (outputs.isEmpty() ? "无" : String.join(" · ", outputs)),
+                    UiLang.tr("gtit.ui.main.gives", (outputs.isEmpty() ? UiLang.tr("gtit.ui.main.none") : String.join(" · ", outputs))),
                     50,
                     available,
                     .8f,
@@ -1821,7 +1822,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 .height(12)
                 .scale(.8f)
                 .setEnabledIf(w -> layout.detailActions.height > 20));
-        actions.child(NekoVendingTheme.button(() -> isEditModeActive() ? "编辑所选" : "交易一次", () -> {
+        actions.child(NekoVendingTheme.button(() -> isEditModeActive() ? UiLang.tr("gtit.ui.main.edit_selected") : UiLang.tr("gtit.ui.main.trade_once"), () -> {
             if (selectedTrade == null) return;
             if (isEditModeActive()) onEditRequested(selectedTrade);
             else onTradeRequested(selectedTrade);
@@ -2082,13 +2083,13 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
         if (request == null || request.length() > 112) return;
         try {
             if (playerId == null) {
-                tradeResultMessage = "无法确定玩家身份";
+                tradeResultMessage = UiLang.tr("gtit.ui.main.could_not_identify_the_player");
                 return;
             }
 
             String[] parts = request.split(":");
             if (parts.length != 3) {
-                tradeResultMessage = "交易请求格式错误";
+                tradeResultMessage = UiLang.tr("gtit.ui.main.malformed_trade_request");
                 return;
             }
 
@@ -2098,12 +2099,12 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
                 groupId = UUID.fromString(parts[0]);
                 tradeIndex = Integer.parseInt(parts[1]);
             } catch (Exception e) {
-                tradeResultMessage = "交易请求参数解析失败";
+                tradeResultMessage = UiLang.tr("gtit.ui.main.could_not_parse_the_trade");
                 return;
             }
 
             if (!NekoTradeDefinition.matches(groupId, tradeIndex, parts[2])) {
-                tradeResultMessage = EnumChatFormatting.RED + "交易内容已更新，请等待界面刷新后重试";
+                tradeResultMessage = EnumChatFormatting.RED + UiLang.tr("gtit.ui.main.trade_changed_wait_for_the");
                 if (tradeResultSync != null) tradeResultSync.notifyUpdate();
                 return;
             }
@@ -2112,7 +2113,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
             if (result.isSuccess()) {
                 // v1.7.10：猫猫币产物恢复落入输出槽（1.6.* 观感），不再直入钱包，
                 // 产物经掉落动画可见，原 v1.7.8 A1 钱包入账提示不再需要
-                tradeResultMessage = EnumChatFormatting.GREEN + "交易成功!";
+                tradeResultMessage = EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.main.trade_successful");
                 coinOps.playTradeSuccessSound();
                 // v1.7.12：移除此处的 forceSyncOutputSlots——交易成功时物品尚未落槽（仍在 outputBuffer），
                 // 同步空槽无意义。物品落槽依赖 ModularContainer.detectAndSendChanges 原生同步
@@ -2137,7 +2138,7 @@ public class NekoVMGuiV2 extends MTEMultiBlockBaseGui<MTENekoVendingMachineV2>
             }
         } catch (Throwable t) {
             LOG.error("[NekoVMV2] processTradeRequest 异常!", t);
-            tradeResultMessage = "交易处理异常";
+            tradeResultMessage = UiLang.tr("gtit.ui.main.error_while_processing_the_trade");
             if (tradeResultSync != null) {
                 tradeResultSync.notifyUpdate();
             }

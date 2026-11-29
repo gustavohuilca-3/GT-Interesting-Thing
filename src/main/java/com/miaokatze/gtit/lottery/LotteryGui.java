@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.lottery;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.List;
 import java.util.Locale;
 
@@ -182,14 +183,14 @@ public class LotteryGui {
     /** 标题行：「猫猫扭蛋 - 池名」（金色，居中；编辑模式附加红色标识） */
     private static IWidget createTitle(LotteryEditCallback editCallback) {
         return new NekoSingleLineTextWidget(IKey.dynamic(() -> {
-            String text = "猫猫扭蛋";
+            String text = UiLang.tr("gtit.ui.lottery.neko_gacha");
             // v1.7.6：池切换迁至左侧标签列，标题附加当前选中池名作指示
             LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
             if (pool != null && pool.name != null && !pool.name.isEmpty()) {
                 text += " · " + pool.name;
             }
             if (editCallback != null && editCallback.isEditMode()) {
-                text += EnumChatFormatting.RED + " [编辑]";
+                text += EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.edit");
             }
             return text;
         })).left(8)
@@ -236,7 +237,7 @@ public class LotteryGui {
      * 完整货币名见按钮 tooltip 明细。
      */
     private static String costSummary(LotteryClientData.PoolSummary pool, int count) {
-        if (pool == null || pool.costItems.isEmpty()) return "免费";
+        if (pool == null || pool.costItems.isEmpty()) return UiLang.tr("gtit.ui.lottery.free");
         StringBuilder sb = new StringBuilder();
         for (com.miaokatze.gtit.trade.v2.NekoBigItemStack cost : pool.costItems) {
             if (cost == null || cost.getBaseStack() == null || cost.getStackSize() <= 0) continue;
@@ -253,7 +254,7 @@ public class LotteryGui {
                             .getDisplayName());
             }
         }
-        return sb.length() == 0 ? "免费" : sb.toString();
+        return sb.length() == 0 ? UiLang.tr("gtit.ui.lottery.free") : sb.toString();
     }
 
     /**
@@ -265,8 +266,8 @@ public class LotteryGui {
      * </ul>
      */
     private static String shortCurrencyName(String currencyId) {
-        if (NekoCurrencyRegistrar.NEKO_ID.equals(currencyId)) return "币";
-        if (NekoCurrencyRegistrar.SHIMMERING_NEKO_ID.equals(currencyId)) return "闪币";
+        if (NekoCurrencyRegistrar.NEKO_ID.equals(currencyId)) return UiLang.tr("gtit.ui.lottery.coin");
+        if (NekoCurrencyRegistrar.SHIMMERING_NEKO_ID.equals(currencyId)) return UiLang.tr("gtit.ui.lottery.shim");
         return currencyName(currencyId);
     }
 
@@ -331,7 +332,7 @@ public class LotteryGui {
         }).sizeRel(1f));
 
         wheel.child(
-            new TextWidget<>(IKey.str("暂无卡池 · 请先选择或配置奖池")).sizeRel(1f)
+            new TextWidget<>(IKey.str(UiLang.tr("gtit.ui.lottery.no_pools_yet_pick_or"))).sizeRel(1f)
                 .color(NekoVendingTheme.MUTED)
                 .textAlign(Alignment.Center)
                 .shadow(false)
@@ -349,7 +350,7 @@ public class LotteryGui {
             slotTooltip(t, index);
             LotteryEntry entry = entryAt(index);
             if (entry != null && editCallback != null && editCallback.isEditMode()) {
-                t.addLine(IKey.str(EnumChatFormatting.GOLD + "[编辑模式] 点击编辑此条目（" + entry.getId() + "）"));
+                t.addLine(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.edit_mode_click_to_edit", entry.getId())));
             }
         })
             .tooltipAutoUpdate(true);
@@ -488,19 +489,19 @@ public class LotteryGui {
         LotteryEntry entry = entryAt(index);
         if (entry == null) return;
         if (entry.isEmptyPlaceholder()) {
-            t.addLine(IKey.str("空奖品槽（" + entry.getId() + "）"));
-            t.addLine(IKey.str("进入编辑模式配置奖品，将权重设为正后启用"));
+            t.addLine(IKey.str(UiLang.tr("gtit.ui.lottery.empty_prize_slot", entry.getId())));
+            t.addLine(IKey.str(UiLang.tr("gtit.ui.lottery.set_a_prize_in_edit")));
             return;
         }
         ItemStack stack = entry.getDisplayStack();
         String name = stack != null ? stack.getDisplayName() : entry.getId();
         LotteryRarity rarity = entry.getRarity();
         t.addLine(IKey.str(rarity.getColor() + name));
-        t.addLine(IKey.str(EnumChatFormatting.GRAY + "稀有度：" + rarity.getColor() + rarity.getDisplayName()));
+        t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
         if (entry.getMinAmount() != entry.getMaxAmount()) {
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + "数量：" + entry.getMinAmount() + " ~ " + entry.getMaxAmount()));
+            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.amount", entry.getMinAmount(), entry.getMaxAmount())));
         } else {
-            t.addLine(IKey.str(EnumChatFormatting.GRAY + "数量：" + entry.getMinAmount()));
+            t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.amount_2", entry.getMinAmount())));
         }
         LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
         if (pool != null && pool.entries.size() > 0) {
@@ -510,7 +511,7 @@ public class LotteryGui {
             }
             if (totalWeight > 0) {
                 String pct = String.format(Locale.ROOT, "%.2f", 100.0 * entry.getWeight() / totalWeight);
-                t.addLine(IKey.str(EnumChatFormatting.GRAY + "概率：" + pct + "%"));
+                t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.chance", pct)));
             }
         }
     }
@@ -607,7 +608,7 @@ public class LotteryGui {
     private static IWidget createResultMessage() {
         return new NekoSingleLineTextWidget(IKey.dynamic(() -> {
             int code = LotteryClientData.getLastResultCode();
-            if (code == LotteryClientData.RESULT_NONE) return "循环减速 · 停格揭晓";
+            if (code == LotteryClientData.RESULT_NONE) return UiLang.tr("gtit.ui.lottery.slowing_down_reveal_on_stop");
             if (code == LotteryClientData.RESULT_SUCCESS) {
                 // 成功：未揭示期间显示「抽取中...」（动画期间不设窗口限制）；
                 // 揭示后窗口自揭示时刻起算
@@ -620,11 +621,11 @@ public class LotteryGui {
             if (System.currentTimeMillis() - LotteryClientData.getLastResultTimeMs() > RESULT_DISPLAY_MS) return "";
             switch (code) {
                 case LotteryClientData.RESULT_INSUFFICIENT:
-                    return EnumChatFormatting.RED + "消耗不足（猫猫币或需求物品不够），无法抽取";
+                    return EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.not_enough_neko_coins_or");
                 case LotteryClientData.RESULT_POOL_MISSING:
-                    return EnumChatFormatting.RED + "卡池不存在或暂不可用";
+                    return EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.pool_missing_or_unavailable");
                 case LotteryClientData.RESULT_ERROR:
-                    return EnumChatFormatting.RED + "抽奖失败，请稍后再试";
+                    return EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.draw_failed_try_again_later");
                 default:
                     return "";
             }
@@ -645,11 +646,11 @@ public class LotteryGui {
     private static String successSummary() {
         List<LotteryClientData.DrawResult> results = LotteryClientData.getLastResults();
         if (results.isEmpty()) return "";
-        if (!isResultRevealed()) return EnumChatFormatting.GOLD + "抽取中...";
+        if (!isResultRevealed()) return EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.drawing");
         if (results.size() > 1) {
             // 10 连：揭示后提示最高奖（列表区已展示全部）
             LotteryClientData.DrawResult best = bestResult(results);
-            return resultText(best, EnumChatFormatting.GOLD + "10 连最高奖：");
+            return resultText(best, EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.best_of_10"));
         }
         // 单抽：揭示后展示
         return resultText(results.get(0), "");
@@ -662,7 +663,7 @@ public class LotteryGui {
         String name = resultEntryName(result);
         String text = prefix + rarity.getColor() + name + EnumChatFormatting.RESET + " ×" + result.amount;
         if (result.isPity) {
-            text += EnumChatFormatting.LIGHT_PURPLE + "（保底）";
+            text += EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.lottery.pity");
         }
         return text;
     }
@@ -788,9 +789,9 @@ public class LotteryGui {
         LotteryRarity rarity = result.rarity();
         t.addLine(
             IKey.str(rarity.getColor() + resultEntryName(result) + EnumChatFormatting.RESET + " ×" + result.amount));
-        t.addLine(IKey.str(EnumChatFormatting.GRAY + "稀有度：" + rarity.getColor() + rarity.getDisplayName()));
+        t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.rarity", rarity.getColor(), rarity.getDisplayName())));
         if (result.isPity) {
-            t.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + "保底出货"));
+            t.addLine(IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.lottery.pity_drop")));
         }
     }
 
@@ -827,7 +828,7 @@ public class LotteryGui {
             LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
             if (pool == null) return "";
             if (!pool.pityEnabled || pool.hardPityThreshold <= 0) {
-                return "本池无保底"; // 主体走 widget color（0xFF3F3F3F）
+                return UiLang.tr("gtit.ui.lottery.no_pity_in_this_pool"); // 主体走 widget color（0xFF3F3F3F）
             }
             int pity = LotteryClientData.getPityCounter(pool.id);
             LotteryRarity guaranteed = LotteryRarity.fromString(pool.guaranteedRarity);
@@ -840,16 +841,9 @@ public class LotteryGui {
                     break;
                 }
             }
-            if (!hasPityPrize) return "未配置保底奖品";
+            if (!hasPityPrize) return UiLang.tr("gtit.ui.lottery.no_pity_prize_set");
             // 主体不带格式码（走 widget color 深灰），仅保底计数内嵌稀有度色，§r 恢复主体色
-            return "距保底 " + guaranteed.getColor()
-                + pity
-                + "/"
-                + pool.hardPityThreshold
-                + EnumChatFormatting.RESET
-                + "（必出"
-                + guaranteed.getDisplayName()
-                + "+）";
+            return UiLang.tr("gtit.ui.lottery.pity_in_sure", guaranteed.getColor(), pity, pool.hardPityThreshold, EnumChatFormatting.RESET, guaranteed.getDisplayName());
         })).pos(0, 0)
             .widthRel(1f)
             .height(8)
@@ -895,8 +889,8 @@ public class LotteryGui {
             .size(2 * DRAW_BTN_W + DRAW_BTN_GAP, DRAW_BTN_H);
         int startX = 0;
 
-        row.child(createDrawButton(machine, startX, 1, "单抽", editCallback));
-        row.child(createDrawButton(machine, startX + DRAW_BTN_W + DRAW_BTN_GAP, 10, "十连", editCallback));
+        row.child(createDrawButton(machine, startX, 1, UiLang.tr("gtit.ui.lottery.draw_x1"), editCallback));
+        row.child(createDrawButton(machine, startX + DRAW_BTN_W + DRAW_BTN_GAP, 10, UiLang.tr("gtit.ui.lottery.draw_x10"), editCallback));
         return row;
     }
 
@@ -915,21 +909,21 @@ public class LotteryGui {
                 NekoVendingTheme.tooltip(t);
                 // 编辑模式：仅提示，不展示价格/余额
                 if (editCallback != null && editCallback.isEditMode()) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + "[编辑模式] 抽奖交互已禁用"));
-                    t.addLine(IKey.str(EnumChatFormatting.GRAY + "点击轮盘槽位编辑条目"));
+                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.edit_mode_drawing_disabled")));
+                    t.addLine(IKey.str(EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.click_a_wheel_slot_to")));
                     return;
                 }
                 LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
                 if (pool == null) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + "暂无可用卡池"));
+                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.no_pools_available")));
                     return;
                 }
                 if (!hasDrawablePrize(pool)) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + "奖池尚未配置有效奖品，请进入编辑模式配置"));
+                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.this_pool_has_no_valid")));
                     return;
                 }
                 // v1.7.6 costItems 口径：逐条列出消耗（货币条目带团队余额）
-                t.addLine(IKey.str(EnumChatFormatting.GOLD + label + " 消耗："));
+                t.addLine(IKey.str(EnumChatFormatting.GOLD + UiLang.tr("gtit.ui.lottery.cost", label)));
                 boolean anyCost = false;
                 for (com.miaokatze.gtit.trade.v2.NekoBigItemStack cost : pool.costItems) {
                     if (cost == null || cost.getBaseStack() == null || cost.getStackSize() <= 0) continue;
@@ -939,31 +933,26 @@ public class LotteryGui {
                     if (cid != null) {
                         int balance = NekoClientBalances.getBalance(cid);
                         EnumChatFormatting color = balance < total ? EnumChatFormatting.RED : EnumChatFormatting.GRAY;
-                        t.addLine(IKey.str(color + "  " + total + " " + currencyName(cid) + "（钱包 " + balance + "）"));
+                        t.addLine(IKey.str(UiLang.tr("gtit.ui.lottery.wallet", color, total, currencyName(cid), balance)));
                     } else {
                         t.addLine(
                             IKey.str(
-                                EnumChatFormatting.GRAY + "  "
-                                    + total
-                                    + " "
-                                    + cost.getBaseStack()
-                                        .getDisplayName()
-                                    + EnumChatFormatting.GRAY
-                                    + "（自输入槽）"));
+                                EnumChatFormatting.GRAY + UiLang.tr("gtit.ui.lottery.from_input_slots", total, cost.getBaseStack()
+                                        .getDisplayName(), EnumChatFormatting.GRAY)));
                     }
                 }
                 if (!anyCost) {
-                    t.addLine(IKey.str(EnumChatFormatting.GREEN + "  免费"));
+                    t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.lottery.free_2")));
                 }
                 if (!currencyAffordable(pool, count)) {
-                    t.addLine(IKey.str(EnumChatFormatting.RED + "团队钱包余额不足"));
+                    t.addLine(IKey.str(EnumChatFormatting.RED + UiLang.tr("gtit.ui.lottery.not_enough_balance_in_the")));
                 } else {
-                    t.addLine(IKey.str(EnumChatFormatting.GREEN + "点击抽取，奖品入出货槽"));
+                    t.addLine(IKey.str(EnumChatFormatting.GREEN + UiLang.tr("gtit.ui.lottery.click_to_draw_prizes_go")));
                 }
                 if (pool.pityEnabled && pool.hardPityThreshold > 0) {
                     int pity = LotteryClientData.getPityCounter(pool.id);
                     t.addLine(
-                        IKey.str(EnumChatFormatting.LIGHT_PURPLE + "保底进度：" + pity + "/" + pool.hardPityThreshold));
+                        IKey.str(EnumChatFormatting.LIGHT_PURPLE + UiLang.tr("gtit.ui.lottery.pity_progress", pity, pool.hardPityThreshold)));
                 }
             })
             .tooltipAutoUpdate(true)
@@ -1029,7 +1018,7 @@ public class LotteryGui {
     private static String drawButtonText(String label, int count) {
         LotteryClientData.PoolSummary pool = LotteryClientData.getSelectedPool();
         if (pool == null) return EnumChatFormatting.DARK_GRAY + label;
-        if (!hasDrawablePrize(pool)) return EnumChatFormatting.DARK_GRAY + "未配置奖品";
+        if (!hasDrawablePrize(pool)) return EnumChatFormatting.DARK_GRAY + UiLang.tr("gtit.ui.lottery.no_prize_configured");
         String color = currencyAffordable(pool, count) ? "" : EnumChatFormatting.RED.toString();
         return color + truncateToWidth(label + " " + costSummary(pool, count), DRAW_BTN_TEXT_BUDGET);
     }

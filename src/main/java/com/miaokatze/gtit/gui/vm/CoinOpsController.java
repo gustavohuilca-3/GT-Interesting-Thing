@@ -3,6 +3,7 @@
 
 package com.miaokatze.gtit.gui.vm;
 
+import com.miaokatze.gtit.util.UiLang;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -496,8 +497,8 @@ public final class CoinOpsController {
             IntSyncValue coinSync = coinAmountSyncs.get(currencyId);
             if (coinSync != null) coinSync.setValue(balance);
         }
-        if (withdrawn == 0) tradeResultNotifier.accept("未弹出猫猫币；请检查出货槽空间，余额已保留");
-        else if (hasRemainder) tradeResultNotifier.accept("已弹出 " + withdrawn + " 个猫猫币，其余余额保留在钱包");
+        if (withdrawn == 0) tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.no_neko_coins_ejected_check"));
+        else if (hasRemainder) tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.ejected_neko_coins_the_rest", withdrawn));
     }
 
     /**
@@ -631,15 +632,15 @@ public final class CoinOpsController {
             }
 
             if (totalImported > 0) {
-                tradeMessageSetter.accept("成功导入 " + totalImported + " 个猫猫币");
+                tradeMessageSetter.accept(UiLang.tr("gtit.ui.coin.imported_neko_coins", totalImported));
                 LOG.debug("[NekoImportCoins] 总计导入: totalImported=" + totalImported);
             } else {
-                tradeMessageSetter.accept("未导入猫猫币：输入槽无可用货币或钱包已满；未导入物品已保留");
+                tradeMessageSetter.accept(UiLang.tr("gtit.ui.coin.nothing_imported_no_usable_coins"));
                 LOG.debug("[NekoImportCoins] 总计导入: totalImported=0（未找到猫猫币）");
             }
         } catch (Throwable t) {
             LOG.error("[NekoVMV2] doNekoImportCoins 异常!", t);
-            tradeMessageSetter.accept("导入猫猫币失败");
+            tradeMessageSetter.accept(UiLang.tr("gtit.ui.coin.failed_to_import_neko_coins"));
         } finally {
             nekoImportCoins = false;
         }
@@ -662,18 +663,18 @@ public final class CoinOpsController {
         try {
             UUID playerId = getPlayerId();
             if (playerId == null || multiblock == null || !multiblock.hasUplink()) {
-                tradeResultNotifier.accept("未连接 Uplink，无法从 ME 导入");
+                tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.no_uplink_connected_cannot_import"));
                 return;
             }
             // 查询 ME 余额
             int meAmount = multiblock.getUplinkCurrencyAmount(currencyId);
             if (meAmount <= 0) {
-                tradeResultNotifier.accept("ME 网络中无" + NekoCurrencyRegistrar.getDisplayName(currencyId));
+                tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.no_in_the_me_network", NekoCurrencyRegistrar.getDisplayName(currencyId)));
                 return;
             }
             NekoWallet wallet = NekoWalletManager.INSTANCE.getWallet(playerId);
             if (wallet == null) {
-                tradeResultNotifier.accept("钱包不可用，未从 ME 提取");
+                tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.wallet_unavailable_nothing_taken_from"));
                 return;
             }
             int extracted;
@@ -683,12 +684,12 @@ public final class CoinOpsController {
                 // already-extracted receipt below is therefore always credited exactly, never clamped.
                 int requested = Math.min(meAmount, wallet.getCreditCapacity(currencyId));
                 if (requested <= 0) {
-                    tradeResultNotifier.accept("钱包已满，猫猫币保留在 ME 网络");
+                    tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.wallet_full_coins_stay_in"));
                     return;
                 }
                 ItemStack coinStack = NekoCurrencyRegistrar.getItemStack(currencyId, requested);
                 if (coinStack == null) {
-                    tradeResultNotifier.accept("货币物品栈创建失败");
+                    tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.failed_to_create_the_currency"));
                     return;
                 }
                 // Exact-item uplink extraction returns the unfulfilled count (0..requested).
@@ -709,16 +710,13 @@ public final class CoinOpsController {
                 if (meSync != null) meSync.notifyUpdate();
                 markTradeableStatusDirtyAndNotify.run();
                 tradeResultNotifier.accept(
-                    "从 ME 导入 " + extracted
-                        + " 个"
-                        + NekoCurrencyRegistrar.getDisplayName(currencyId)
-                        + "，其余货币保留在 ME 网络");
+                    UiLang.tr("gtit.ui.coin.imported_from_me_the_rest", extracted, NekoCurrencyRegistrar.getDisplayName(currencyId)));
             } else {
-                tradeResultNotifier.accept("ME 提取失败");
+                tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.me_extraction_failed"));
             }
         } catch (Throwable t) {
             LOG.error("[NekoVMV2] doNekoImportMeCoin 异常!", t);
-            tradeResultNotifier.accept("ME 货币导入失败");
+            tradeResultNotifier.accept(UiLang.tr("gtit.ui.coin.me_currency_import_failed"));
         } finally {
             nekoImportMeCoin.put(currencyId, false);
         }
